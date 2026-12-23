@@ -1325,14 +1325,19 @@ let canSave=false;try{localStorage.setItem("eng12t","1");canSave=localStorage.ge
 const today=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
 // ---------- giọng đọc ----------
 const syn=window.speechSynthesis;let run=0;
-const voices=()=>syn?syn.getVoices().filter(v=>/^en/i.test(v.lang)):[];
+const badV={};const voices=()=>syn?syn.getVoices().filter(v=>/^en/i.test(v.lang)&&!badV[v.name]):[];
 function voice(w){const v=voices(),pick=v.find(x=>x.name===(w==='A'?S.va:S.vb));if(pick)return pick;
  const PF=[/natural/i,/samantha/i,/\b(ava|allison|evan|zoe|nathan|joelle|noelle)\b/i,/daniel|karen|moira/i,/google|zira|david|mark|aria/i],rk=x=>{const i=PF.findIndex(p=>p.test(x.name));return(i<0?9:i)*2+(/US/i.test(x.lang)?0:1)};
  const seen={},o=[...v].sort((a,b)=>rk(a)-rk(b)).filter(x=>!seen[x.name]&&(seen[x.name]=1));return o[w==='A'?0:1]||o[0]}
-function stop(){run++;if(syn)syn.cancel()}
-function say(t,w='A',r=S.rate){return new Promise(ok=>{if(!syn||!voices().length)return setTimeout(ok,600);
- const u=new SpeechSynthesisUtterance(t),v=voice(w);u.voice=v;u.lang=v.lang;u.rate=r;
- let f=0;const end=()=>{if(!f){f=1;clearTimeout(g);ok()}};const g=setTimeout(end,4000+t.length*160/r);u.onend=end;u.onerror=end;window._u=u;syn.speak(u)})}
+function stop(){run++;if(syn&&(syn.speaking||syn.pending))syn.cancel()}
+// iPhone: giọng nào không đọc được (lỗi hoặc 2,5 giây không bắt đầu) thì bỏ giọng đó, đọc lại bằng giọng mặc định
+function say(t,w='A',r=S.rate){return new Promise(ok=>{if(!syn||!syn.getVoices().length)return setTimeout(ok,600);
+ const r0=run;let f=0,k=0;const end=()=>{if(!f){f=1;clearTimeout(g);clearTimeout(k);ok()}};const g=setTimeout(end,6000+t.length*160/r);
+ const mk=v=>{const u=new SpeechSynthesisUtterance(t);if(v){u.voice=v;u.lang=v.lang}else u.lang='en-US';u.rate=r;return u};
+ const go=(u,v)=>{let st=0;u.onstart=()=>{st=1;clearTimeout(k)};u.onend=end;u.onerror=()=>{if(v&&!st)bad(v);else end()};window._u=u;
+  if(syn.paused)syn.resume();syn.speak(u);if(v)k=setTimeout(()=>{if(!st)bad(v)},2500)};
+ const bad=v=>{clearTimeout(k);if(f||badV[v.name])return;if(run!==r0)return end();badV[v.name]=1;syn.cancel();setTimeout(()=>{if(f)return;if(run!==r0)return end();const v2=voice(w);go(mk(v2),v2&&v2.name!==v.name?v2:null)},150)};
+ const v=voice(w);go(mk(v),v)})}
 const once=(t,w,r)=>{stop();return say(t,w,r)};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 // ---------- đồng hồ ----------
@@ -1393,10 +1398,10 @@ srs(n,l,done){
 play(n,l,done){let i=0;const turns=[];l.d.forEach((x,j)=>{if(x.w==='B')turns.push(j)});
  const show=()=>{if(i>=turns.length){view(head(n,'Vào tình huống','Hết đoạn. Diễn lại từ đầu, lần này ghi âm bằng điện thoại. Làm tới khi trả lời được mà không phải dừng lại nghĩ.')+`<div class="card"><button class="p" id="ag">Diễn lại từ đầu</button><p class="mute">Sau 2-3 lượt, nghe lại bản ghi: chỗ nào im lâu là chỗ mày đang dịch.</p></div>`+foot);wire(n,done);$('#ag').onclick=()=>{i=0;show()};return}
   const j=turns[i],b=l.d[j],a=j&&l.d[j-1].w==='A'?l.d[j-1]:null;
-  view(head(n,'Vào tình huống',esc(l.s)+' Nghe Alex nói rồi trả lời to bằng vốn mày có. Sai cũng nói.')+`<div class="card"><p class="mute">Lượt ${i+1}/${turns.length}</p>${a?`<button id="h">Nghe lại</button><button id="t">Hiện chữ</button><div class="big" id="at" hidden>${esc(a.e)}</div>`:'<p>Mày mở lời trước.</p>'}<p>Ý cần nói: <b>${esc(b.h)}</b></p><div class="bar"><i id="cd"></i></div><button class="p" id="r">Tao nói rồi, xem câu mẫu</button><div id="o"></div></div>`+foot);wire(n,done);
+  view(head(n,'Vào tình huống',esc(l.s)+' Nghe Alex nói rồi trả lời to bằng vốn mày có. Sai cũng nói.')+`<div class="card"><p class="mute">Lượt ${i+1}/${turns.length}</p>${a?`<button id="h">Nghe lại</button><button id="t">Hiện chữ</button><div class="big" id="at" hidden>${esc(a.e)}</div>`:'<p>Mày mở lời trước.</p>'}<p>Ý cần nói: <b>${esc(b.h)}</b></p><div class="bar"><i id="cd"></i></div><label id="myl"><b>Mày trả lời</b><span class="mute"> (bấm vào ô, bấm mic trên bàn phím tiếng Anh rồi nói)</span><input type="text" id="my" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="p" id="r">Xem câu mẫu</button><div id="o"></div></div>`+foot);wire(n,done);
   const go=async()=>{stop();const r=run;if(a)await say(a.e,'A');if(r===run)count(3)};go();
   if(a){$('#h').onclick=go;$('#t').onclick=()=>$('#at').hidden=false}
-  $('#r').onclick=()=>{once(b.e,'B');$('#r').remove();$('#o').innerHTML=`<div class="big good">${esc(b.e)}</div><p class="mute">Nói lại câu này 3 lần, lần cuối không nhìn.</p><button id="h2">Nghe câu mẫu</button><button class="p" id="k">Lượt tiếp</button>${mic}`;wireMic([b.e]);$('#h2').onclick=()=>once(b.e,'B');$('#k').onclick=()=>{i++;show()}}};show()},
+  $('#r').onclick=()=>{const my=$('#my').value.trim();$('#myl').remove();once(b.e,'B');$('#r').remove();$('#o').innerHTML=`${my?`<p>Mày nói: <b>${esc(my)}</b></p><p class="mute">Câu mẫu:</p>`:''}<div class="big good">${esc(b.e)}</div><p class="mute">Nói lại câu này 3 lần, lần cuối không nhìn.</p><button id="h2">Nghe câu mẫu</button><button class="p" id="k">Lượt tiếp</button>${mic}`;wireMic([b.e]);$('#h2').onclick=()=>once(b.e,'B');$('#k').onclick=()=>{i++;show()}}};show()},
 chunk(n,l,done){l.c.forEach(c=>{if(!S.srs[c.id])S.srs[c.id]={b:0,due:today()+1}});save();
  view(head(n,'Lấy cụm câu','Học nguyên cụm gắn với tình huống. Mỗi cụm: nghe, nói 5 lần, che chữ nói lại, rồi tự chế 1 câu về đời mày.')+`<div class="card" id="bx"><button id="hd">Che hoặc hiện câu</button>${l.c.map((c,i)=>`<div class="line"><button data-i="${i}" aria-label="Nghe">▶</button><span><span class="mute">${esc(c.h)}</span><br><b class="txt">${esc(c.e)}</b></span></div>`).join('')}</div><div class="card">${mic}</div>`+foot);wire(n,done);wireMic(l.c.map(c=>c.e));
  $('#hd').onclick=()=>$('#bx').classList.toggle('hide');on('[data-i]',e=>once(l.c[e.dataset.i].e,'B'))},
