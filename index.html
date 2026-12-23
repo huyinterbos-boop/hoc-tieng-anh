@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12 tuần nói tiếng Anh</title>
+<meta name="claude:search" content="Chương trình tự học nói tiếng Anh hằng ngày cho người Việt, 12 tuần, 72 buổi. Mỗi buổi có hội thoại tình huống, cụm câu, nhại theo, ôn lặp lại ngắt quãng và bài kiểm tra tự chấm. English speaking course for Vietnamese learners.">
+<style>
+:root{--bg:#f5f6f3;--card:#fff;--ink:#1d2a26;--mute:#5d6b66;--line:#d9dfdb;--ac:#0f6b57;--acs:#e0efea;--warn:#a5480f;--on:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141a18;--card:#1d2623;--ink:#e8eeeb;--mute:#9dada7;--line:#33403b;--ac:#5cc4a8;--acs:#21382f;--warn:#f0a06a;--on:#10201a}}
+:root[data-theme=dark]{--bg:#141a18;--card:#1d2623;--ink:#e8eeeb;--mute:#9dada7;--line:#33403b;--ac:#5cc4a8;--acs:#21382f;--warn:#f0a06a;--on:#10201a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Segoe UI",system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:20px 16px 80px}
+h1{font-size:26px;line-height:1.25;margin:8px 0}h2{font-size:20px;margin:24px 0 8px}p{margin:8px 0}
+.mute{color:var(--mute);font-size:15px}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
+button,select,input,textarea{font:inherit;color:inherit}
+button{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer;margin:3px 4px 3px 0}
+button:hover{border-color:var(--ac)}button.p{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:600}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+input[type=text],textarea,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.week{display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.days{display:flex;gap:4px}.days button{margin:0;width:46px;padding:6px 0;font-size:14px}.days .ok{background:var(--acs);border-color:var(--ac)}.days .cur{background:var(--ac);color:var(--on)}
+.step{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin:6px 0;padding:12px}.step b{flex:1}.step.done{background:var(--acs)}
+.line{padding:8px 0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}.line span{flex:1}.line .me{font-weight:600;color:var(--ac)}
+.big{font-size:23px;line-height:1.4;margin:14px 0;font-weight:600}.hide .txt{filter:blur(7px)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--ac);width:0}
+#timer{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);padding:8px 16px;display:none;justify-content:center;gap:12px;align-items:center;font-variant-numeric:tabular-nums}
+#timer b{font-size:22px}.opt{display:block;width:100%;text-align:left}.bad{color:var(--warn)}.good{color:var(--ac)}label{display:block;margin:6px 0}
+@media(max-width:560px){.week{grid-template-columns:1fr}}
+</style></head><body><main id="app"></main>
+<div id="lost" hidden style="position:fixed;top:0;left:0;right:0;padding:10px 16px;background:var(--warn);color:var(--bg);text-align:center">Mất kết nối với PC, chưa lưu được. Đừng tắt trang, kiểm tra PC và Wi-Fi.</div>
+<div id="timer"><span id="tn"></span><b id="tt"></b><button id="tp">Dừng</button></div>
+<script id="data" type="text/plain">
+= Ghế này có ai ngồi chưa? | Quán cà phê đông. Alex bước tới bàn mày, ghế bên cạnh đang trống.
+A: Hi! Is anyone sitting here?
+B: Mời Alex ngồi | No, go ahead!
+A: Thanks! It's so busy today.
+B: Đồng ý, nói Chủ nhật luôn vậy | Yeah, it's always like this on Sundays.
+A: Do you come here a lot?
+B: Tuần nào cũng tới, thích cà phê ở đây | Yeah, every week. I love the coffee here.
+A: Any recommendations?
+B: Gợi ý cà phê sữa đá | You should try the iced milk coffee. It's really good.
+* Go ahead! | Người ta xin phép, mày đồng ý
+* It's always like this. | Nói chỗ này lúc nào cũng vậy
+* Every week. | Có người hỏi mày có hay tới không
+* I love the coffee here. | Khen đồ uống của quán
+* You should try this. | Gợi ý người ta thử một món
+* It's really good. | Khen món gì đó ngon
+* Is this seat taken? | Mày muốn hỏi xin ngồi ghế trống
+? Ghế đó bạn mày sắp tới ngồi | Hi, is this seat free? | Sorry, my friend is coming.
+? Người ta muốn mượn cái ghế trống | Can I take this chair? | Sure, go ahead!
+? Người lạ bắt chuyện về thời tiết | It's so hot today, isn't it? | Yeah, it's really hot!
+? Lần đầu mày tới quán này | Do you come here often? | No, it's my first time here.
+> Kể về quán mày hay tới: ở đâu, tới khi nào, với ai, hay uống gì.
+= Kể về bản thân | Alex muốn biết thêm về mày.
+A: I'm Alex, by the way. What's your name?
+B: Nói tên, chào làm quen | I'm Minh. Nice to meet you!
+A: Nice to meet you too! So, what do you do?
+B: Làm văn phòng, hỏi lại | I work in an office. How about you?
+A: I'm a teacher. Are you from around here?
+B: Quê nơi khác, sống đây 5 năm rồi | No, I'm from a small town, but I've lived here for five years.
+A: Cool. What do you do for fun?
+B: Thích xem phim, đi chơi với bạn | I like watching movies and hanging out with friends.
+* Nice to meet you! | Vừa biết tên nhau xong
+* What do you do? | Hỏi người ta làm nghề gì
+* I work in an office. | Nói mày làm văn phòng
+* How about you? | Trả lời xong, hỏi ngược lại
+* I'm from a small town. | Nói quê mày là thị trấn nhỏ
+* I've lived here for five years. | Nói mày sống ở đây 5 năm rồi
+* I like hanging out with friends. | Nói mày thích đi chơi với bạn
+? Người mới quen hỏi | So, tell me about yourself! | Well, I work in an office, and I love movies. How about you?
+? Người ta khen tiếng Anh của mày | Your English is good! | Thanks! I'm still learning.
+? Người ta hỏi về nhà | Do you live near here? | Yeah, about ten minutes away.
+? Người ta hỏi cuối tuần | What do you usually do on weekends? | I usually meet my friends for coffee.
+> Giới thiệu bản thân 1 phút: tên, việc làm, chỗ ở, sở thích, rồi kết bằng "How about you?". Ghi âm và GIỮ LẠI file này để so với tuần 4, 8, 12.
+= Nghe không kịp | Alex nói nhanh quá, mày không bắt được.
+A: So I was thinking of checking out that new place downtown.
+B: Xin nhắc lại | Sorry, could you say that again?
+A: Sure. There's a new place downtown. I want to go there.
+B: Hỏi "downtown" nghĩa là gì | What does "downtown" mean?
+A: It means the center of the city.
+B: À hiểu rồi, chỗ kiểu gì | Oh, I got it. What kind of place is it?
+A: It's a bookstore with a cafe inside.
+B: Nghe hay, xin nói chậm hơn chút | Sounds nice! Can you speak a little slower, please?
+* Sorry, could you say that again? | Không nghe kịp, xin nhắc lại
+* What does that mean? | Gặp từ không biết nghĩa
+* I got it. | Báo là mày hiểu rồi
+* Can you speak a little slower? | Người ta nói nhanh quá
+* You mean the bookstore? | Hỏi lại cho chắc: ý là hiệu sách hả?
+* Let me think. | Cần vài giây để nghĩ
+* How do you say this in English? | Không biết thứ này tiếng Anh gọi là gì
+? Người ta nói rất nhanh, mày chỉ nghe được "six" | Let's meet at the gate around six. | Sorry, did you say six?
+? Người ta hỏi mày có hiểu không, mày chưa hiểu | Does that make sense? | Not really. Can you say it another way?
+? Mày hiểu rồi | Do you know what I mean? | Yeah, I got it.
+? Mày cần thời gian nghĩ | What's your favorite movie? | Hmm, let me think.
+> Tưởng tượng mày nghe không hiểu một người chỉ đường. Diễn cả đoạn: xin nhắc lại, xin nói chậm, xác nhận lại.
+= Hàng xóm mới | Mày gặp hàng xóm mới ở thang máy.
+A: Hi, I just moved into apartment five.
+B: Chào mừng, mày ở phòng bảy | Oh, welcome! I live in apartment seven.
+A: Great, we're neighbors! Have you lived here long?
+B: Khoảng hai năm, chỗ này yên tĩnh | About two years. It's nice and quiet.
+A: Is there a supermarket near here?
+B: Có một cái ở góc đường | Yeah, there's one on the corner.
+A: Perfect. Thanks for your help!
+B: Không có gì, cần gì cứ gõ cửa | No problem. If you need anything, just knock.
+* Welcome! | Có người mới dọn tới
+* I live next door. | Nói mày ở ngay phòng bên
+* It's nice and quiet. | Khen chỗ ở yên tĩnh
+* There's one on the corner. | Chỉ có một cái ở góc đường
+* If you need anything, just knock. | Bảo hàng xóm cần gì cứ gõ cửa
+* No problem. | Người ta cảm ơn mày
+* See you around! | Chào người sẽ còn gặp lại
+? Hàng xóm hỏi chỗ ăn | Is there a good place to eat near here? | Yeah, there's a noodle place across the street.
+? Hàng xóm mượn đồ | Do you have a hammer I could borrow? | Sure, just a second.
+? Hàng xóm ngại vì ồn | Sorry about the noise yesterday! | Don't worry about it.
+? Hàng xóm hỏi khu này | How do you like living here? | I like it. It's close to everything.
+> Tả khu mày ở cho người mới dọn tới: có gì gần đó, ưu điểm, điểm chưa thích.
+= Kết thúc cuộc nói chuyện | Mày phải về nhưng muốn giữ liên lạc với Alex.
+A: And that's how I ended up here!
+B: Khen chuyện hay, xem giờ, phải đi | That's a great story! Oh, I should get going.
+A: Already? It was great talking to you.
+B: Mày cũng vui, rủ hôm nào đi chơi | You too! Let's hang out sometime.
+A: I'd love that. Can I get your number?
+B: Đồng ý, đưa số | Sure, here's my number.
+A: Got it. I'll text you!
+B: Chào, chúc cuối tuần vui | Great. Have a good weekend!
+* I should get going. | Tới lúc phải về
+* It was great talking to you. | Nói chuyện vui, trước khi chia tay
+* Let's hang out sometime. | Rủ hôm nào đi chơi
+* Here's my number. | Đưa số điện thoại
+* I'll text you. | Hứa sẽ nhắn tin
+* Have a good weekend! | Chào nhau chiều thứ Sáu
+* Let's keep in touch. | Muốn giữ liên lạc
+? Người ta rủ ngồi thêm, mày phải đi | Do you want another coffee? | I'd love to, but I should get going.
+? Người ta xin liên lạc | Are you on Facebook? | Yeah, here's my account. Add me!
+? Người ta chào | It was nice meeting you! | Nice meeting you too!
+? Người ta chúc | Have a good one! | Thanks, you too!
+> Diễn đoạn chia tay với một người mới quen: khen, lý do phải đi, xin số, chào.
+= Gọi cà phê | Tới lượt mày ở quầy.
+A: Hi, what can I get for you?
+B: Một cà phê đá | Can I get an iced coffee, please?
+A: Sure. What size?
+B: Cỡ vừa, ít đường | Medium, please. Not too sweet.
+A: For here or to go?
+B: Mang đi | To go, please.
+A: Anything else?
+B: Thế thôi, hỏi giá | That's it. How much is it?
+* Can I get an iced coffee, please? | Gọi một ly cà phê đá
+* Not too sweet. | Muốn ít ngọt
+* To go, please. | Mang đi
+* For here, please. | Uống tại chỗ
+* That's it. | Không gọi thêm gì nữa
+* How much is it? | Hỏi giá
+* Can I pay by card? | Hỏi có trả thẻ được không
+? Quán hết cà phê | Sorry, we're out of coffee. | Oh, okay. Do you have tea?
+? Nhân viên hỏi tên | Can I get a name for the order? | Sure, it's Minh.
+? Nhân viên đưa nhầm ly nóng, mày gọi ly đá | Here's your hot coffee! | Sorry, I ordered an iced one.
+? Nhân viên hỏi cách trả tiền | Cash or card? | Card, please.
+> Diễn cả hai vai: nhân viên và khách gọi 2 ly nước và 1 bánh cho mày và bạn.
+= Vào nhà hàng | Mày đi ăn tối với một người bạn.
+A: Good evening! How many people?
+B: Bàn hai người | A table for two, please.
+A: Right this way. Are you ready to order?
+B: Chưa, xin thêm một phút | Not yet. Can we have one more minute?
+A: Of course. Any questions about the menu?
+B: Hỏi món nào ngon | What do you recommend?
+A: The grilled fish is very popular.
+B: Chọn món đó, dặn không cay | I'll have that, please. Not spicy.
+* A table for two, please. | Tới nhà hàng, đi hai người
+* Can we have one more minute? | Chưa chọn món xong
+* What do you recommend? | Nhờ nhân viên gợi ý
+* I'll have that, please. | Chốt món
+* I can't eat seafood. | Báo mày không ăn được hải sản
+* Is it spicy? | Hỏi món có cay không
+* Can we get some water? | Xin nước
+? Hết bàn | Sorry, we're full. It's a thirty-minute wait. | That's okay. We can wait.
+? Nhân viên hỏi món ăn thế nào | How is everything? | It's delicious, thank you!
+? Nhân viên hỏi dị ứng | Do you have any allergies? | Yes, I can't eat peanuts.
+? Nhân viên mời tráng miệng, mày no rồi | Would you like some dessert? | No, thanks. I'm full.
+> Tả bữa ăn ngoài gần nhất: quán nào, ăn gì, ngon không, giá sao.
+= Sai món, sai tiền | Món mang ra không đúng, hóa đơn cũng tính thừa.
+A: Here you go. One beef noodle soup.
+B: Lịch sự báo mày gọi gà | Excuse me, I ordered the chicken.
+A: Oh, I'm so sorry! I'll change it right away.
+B: Không sao | It's okay. Thank you.
+A: Here's your bill.
+B: Báo hình như có nhầm | I think there's a mistake here.
+A: Let me see. What's wrong?
+B: Hai ly chứ không phải ba | We had two drinks, not three.
+* Excuse me, I ordered the chicken. | Mang nhầm món, mày gọi gà
+* I think there's a mistake. | Hóa đơn có vẻ sai
+* We had two drinks, not three. | Chỉ uống hai ly mà tính ba
+* Can we get the bill, please? | Muốn tính tiền
+* Let's split the bill. | Rủ chia tiền
+* It's on me. | Mày bao bữa này
+* This is cold. | Món ăn bị nguội
+? Đồ ăn chờ quá lâu | Is everything okay here? | We've been waiting for forty minutes.
+? Bạn mày đòi trả hết | I'll pay for dinner! | No, let's split it.
+? Nhân viên xin lỗi | I'm sorry about the mistake. | That's okay. No problem.
+? Món canh nguội | How's your soup? | It's a little cold. Can you heat it up?
+> Kể một lần mày gặp chuyện không vui ở quán ăn. Mày đã nói gì, giờ bằng tiếng Anh sẽ nói sao?
+= Mua quần áo | Mày vào tiệm tìm áo khoác.
+A: Hi there! Can I help you find something?
+B: Mày tìm áo khoác | Yes, I'm looking for a jacket.
+A: These are new. What size are you?
+B: Cỡ M, xin thử | Medium. Can I try this on?
+A: Sure, the fitting room is over there. How does it fit?
+B: Hơi chật, hỏi cỡ lớn hơn | It's a little tight. Do you have a bigger size?
+A: Here's a large.
+B: Vừa rồi, lấy cái này | This one fits. I'll take it.
+* I'm looking for a jacket. | Nói với nhân viên mày tìm áo khoác
+* I'm just looking, thanks. | Chỉ xem thôi, chưa mua
+* Can I try this on? | Xin thử đồ
+* It's a little tight. | Đồ hơi chật
+* Do you have a bigger size? | Hỏi cỡ lớn hơn
+* I'll take it. | Chốt mua
+* Does it come in black? | Hỏi có màu đen không
+? Mày chỉ xem | Can I help you? | I'm just looking, thanks.
+? Hết cỡ của mày | We only have small left. | Oh, that's too bad. Thanks anyway.
+? Bạn hỏi mày thấy sao | How do I look? | You look great! That color suits you.
+? Giá quá cao | This one is two hundred dollars. | That's too expensive for me.
+> Tả bộ đồ mày đang mặc và một món đồ mày muốn mua: màu, cỡ, giá.
+= Trả giá và đổi hàng | Mày trả giá ở chợ, rồi quay lại tiệm đổi đồ lỗi.
+A: This bag is thirty dollars.
+B: Chê đắt, hỏi bớt | That's a bit expensive. Can you do twenty?
+A: Twenty-five. That's my best price.
+B: Đồng ý mua | Okay, deal.
+A: Hi again! Is something wrong?
+B: Khóa kéo bị hỏng | Yes, the zipper is broken.
+A: Oh no. Do you have the receipt?
+B: Có, xin đổi cái khác | Here it is. Can I exchange it?
+* That's a bit expensive. | Chê đắt một cách lịch sự
+* Can you do twenty? | Trả giá xuống hai mươi
+* Okay, deal. | Chốt giá
+* It's broken. | Đồ bị hỏng
+* Can I exchange it? | Xin đổi hàng
+* Can I get a refund? | Xin hoàn tiền
+* Here's the receipt. | Đưa hóa đơn
+? Người bán không bớt | Sorry, the price is fixed. | Okay, let me think about it.
+? Tiệm không cho hoàn tiền | We don't give refunds. | Can I exchange it, then?
+? Mất hóa đơn | Can I see your receipt? | Sorry, I lost it. I bought this yesterday.
+? Người bán mời mua thêm | Two for forty dollars! | No, thanks. I only need one.
+> Diễn cảnh trả giá một món đồ ở chợ, mỗi bên ít nhất 4 câu.
+= Hỏi đường | Mày đi lạc, tìm ga tàu.
+B: Chặn người đi đường hỏi ga | Excuse me, how do I get to the station?
+A: Go straight, then turn left at the bank.
+B: Nhắc lại cho chắc | Go straight, then left at the bank?
+A: That's right. It's next to the park.
+B: Hỏi có xa không | Is it far from here?
+A: No, about ten minutes on foot.
+B: Cảm ơn nhiều | Great. Thank you so much!
+A: No problem. Good luck!
+* How do I get to the station? | Hỏi đường tới ga
+* Go straight. | Chỉ đi thẳng
+* Turn left at the bank. | Chỉ rẽ trái chỗ ngân hàng
+* It's next to the park. | Nói chỗ đó cạnh công viên
+* Is it far from here? | Hỏi có xa không
+* I'm lost. | Báo mình bị lạc
+* You can't miss it. | Trấn an là chỗ đó dễ thấy lắm
+? Khách du lịch hỏi mày, mày không rành | Do you know where the museum is? | Sorry, I'm not from around here.
+? Khách hỏi nhà vệ sinh, nó cạnh thang máy | Where's the restroom? | It's next to the elevator.
+? Người ta hỏi nên đi bộ không, xa lắm | Can I walk there? | It's pretty far. You should take a taxi.
+? Người ta chỉ đường xong | Got it? | Yes, straight and then left. Thanks!
+> Chỉ đường từ nhà mày tới chợ hoặc siêu thị gần nhất.
+= Đi taxi | Mày lên taxi ra sân bay, đang vội.
+A: Hi, where to?
+B: Ra sân bay | To the airport, please.
+A: Which terminal?
+B: Quốc tế, hỏi mất bao lâu | International. How long will it take?
+A: About forty minutes. Traffic is bad today.
+B: Đang vội, hỏi đường khác | I'm in a hurry. Is there a faster way?
+A: We can take the highway, but there's a toll.
+B: Đồng ý | That's fine. Let's do that.
+* To the airport, please. | Lên taxi, nói nơi tới
+* How long will it take? | Hỏi mất bao lâu
+* I'm in a hurry. | Mày đang vội
+* Is there a faster way? | Hỏi đường nhanh hơn
+* You can drop me off here. | Xin xuống ngay đây
+* Keep the change. | Khỏi thối tiền
+* Traffic is bad today. | Than kẹt xe
+? Tài xế bắt chuyện | Where are you headed today? | I'm visiting my family.
+? Tới nơi | Is here okay? | Yes, right here is fine.
+? Tài xế không có tiền lẻ | I don't have change. | That's okay. Can I pay by card?
+? Tài xế đi sai đường | Almost there! | I think this is the wrong way.
+> Kể lần mày bị kẹt xe hoặc trễ giờ: đi đâu, chuyện gì, kết quả.
+= Ở sân bay | Mày làm thủ tục bay.
+A: Good morning. May I see your passport?
+B: Đưa hộ chiếu | Sure, here you go.
+A: Any bags to check?
+B: Một vali | Just one suitcase.
+A: Window or aisle seat?
+B: Chọn cửa sổ | Window, please.
+A: Your gate is twelve. Boarding starts at nine.
+B: Hỏi cổng ở đâu | Thanks. Where's gate twelve?
+* Here you go. | Đưa đồ cho người ta
+* Just one suitcase. | Chỉ gửi một vali
+* Window seat, please. | Chọn ghế cạnh cửa sổ
+* Where's gate twelve? | Hỏi cổng 12 ở đâu
+* I'm here on vacation. | Hải quan hỏi lý do tới, mày đi chơi
+* I'm staying for a week. | Nói mày ở lại một tuần
+* Is the flight on time? | Hỏi chuyến bay có đúng giờ không
+? Hải quan hỏi | What's the purpose of your visit? | I'm here on vacation.
+? Hải quan hỏi thời gian | How long are you staying? | For two weeks.
+? Vali quá cân | Your bag is too heavy. | Okay, let me take something out.
+? Chuyến bay trễ | Your flight is delayed. | Oh no. How long is the delay?
+> Diễn cảnh qua hải quan: tới làm gì, ở đâu, bao lâu, đi với ai.
+= Nhận phòng khách sạn | Mày tới nơi, phòng lại có vấn đề.
+A: Welcome! Do you have a reservation?
+B: Có, tên Minh | Yes, it's under Minh.
+A: Two nights, right? Here's your key.
+B: Hỏi ăn sáng mấy giờ | Thanks. What time is breakfast?
+A: From six to ten. Is there anything else?
+B: Máy lạnh phòng không chạy | Actually, the air conditioner isn't working.
+A: I'm sorry. We'll send someone up.
+B: Xin đổi phòng được không | Could I change rooms instead?
+* I have a reservation. | Báo đã đặt phòng
+* It's under Minh. | Nói đặt dưới tên Minh
+* What time is breakfast? | Hỏi giờ ăn sáng
+* What time is checkout? | Hỏi giờ trả phòng
+* It isn't working. | Đồ trong phòng không hoạt động
+* Could I change rooms? | Xin đổi phòng
+* Can I leave my bags here? | Xin gửi hành lý
+? Không tìm thấy tên mày | I can't find your reservation. | Really? I booked it online. Here's the email.
+? Phòng chưa dọn xong | Your room isn't ready yet. | That's okay. Can I leave my bags here?
+? Trả phòng, lễ tân hỏi | How was your stay? | It was great, thank you!
+? Lễ tân gọi lên phòng | Is there a problem with the room? | Yes, there's no hot water.
+> Tả một nơi mày từng ở lại qua đêm: phòng, dịch vụ, điều thích và không thích.
+= Mất hành lý | Tới nơi mà vali không thấy.
+A: Hello, how can I help you?
+B: Vali mày chưa tới | My suitcase didn't arrive.
+A: I'm sorry. What flight were you on?
+B: Chuyến từ Hà Nội | The flight from Hanoi.
+A: What does it look like?
+B: To, đen, có dây đỏ | It's big and black, with a red ribbon.
+A: Okay. We'll call you when we find it.
+B: Hỏi khi nào, đồ mày trong đó hết | When will that be? All my clothes are in it.
+* My suitcase didn't arrive. | Vali không tới
+* It's big and black. | Tả đồ vật to màu đen
+* I can't find my passport. | Không thấy hộ chiếu đâu
+* I missed my flight. | Bị lỡ chuyến bay
+* When is the next one? | Hỏi chuyến kế tiếp
+* What should I do? | Hỏi giờ phải làm sao
+* Can you help me? | Nhờ giúp
+? Mày lỡ chuyến | Sorry, the gate is closed. | Oh no! When is the next flight?
+? Người ta xin địa chỉ | Where are you staying? | At a hotel downtown. Here's the address.
+? Người ta tả vali tìm được, không phải của mày | Is this blue one yours? | No, mine is black.
+? Người lạ thấy mày lo lắng | Are you okay? | Not really. I lost my passport.
+> Tả thật kỹ 3 món đồ quanh mày để người khác tìm được: màu, to nhỏ, đặc điểm.
+= Gọi đặt bàn | Mày gọi điện tới nhà hàng.
+A: Hello, Green House Restaurant.
+B: Muốn đặt bàn | Hi, I'd like to book a table.
+A: Sure. For what day?
+B: Thứ Bảy, bảy giờ tối | This Saturday at seven.
+A: How many people?
+B: Bốn người, hỏi chỗ cạnh cửa sổ | Four. Can we sit by the window?
+A: Yes, no problem. What's your name and number?
+B: Đánh vần tên | It's Minh. That's M, I, N, H.
+* I'd like to book a table. | Gọi điện đặt bàn
+* This Saturday at seven. | Nói thời gian thứ Bảy bảy giờ
+* Can we sit by the window? | Xin ngồi cạnh cửa sổ
+* I'm calling about my booking. | Gọi hỏi về chỗ đã đặt
+* Can you hear me? | Điện thoại chập chờn
+* You're breaking up. | Tiếng bên kia bị ngắt quãng
+* Hold on a second. | Bảo người ta chờ máy chút
+? Hết chỗ lúc 7 giờ | Sorry, we're full at seven. | How about eight?
+? Người ta gọi nhầm số | Hi, is this Anna? | Sorry, you have the wrong number.
+? Người ta tìm sếp mày, sếp đi vắng | Can I speak to your boss? | She's not here right now. Can I take a message?
+? Người ta xác nhận | So, Saturday at seven for four people? | Yes, that's right.
+> Diễn cuộc gọi đặt bàn sinh nhật cho 10 người, có yêu cầu đặc biệt.
+= Đổi lịch hẹn | Mày có hẹn thứ Ba nhưng bận đột xuất.
+A: Good morning, City Dental Clinic.
+B: Mày có hẹn thứ Ba, cần đổi | Hi, I have an appointment on Tuesday, but I need to change it.
+A: Okay. When would you like to come?
+B: Hỏi thứ Năm | Is Thursday okay?
+A: We have ten in the morning or three in the afternoon.
+B: Ba giờ hợp hơn | Three works for me.
+A: Great. See you Thursday at three.
+B: Cảm ơn, xin lỗi vì đổi | Thank you. Sorry for the change.
+* I need to change my appointment. | Muốn đổi lịch hẹn
+* Something came up. | Bận đột xuất, không muốn kể chi tiết
+* Is Thursday okay? | Đề nghị thứ Năm
+* Three works for me. | Ba giờ hợp với mày
+* I can't make it on Tuesday. | Thứ Ba không tới được
+* Can we move it to Friday? | Xin dời sang thứ Sáu
+* See you then. | Hẹn gặp lúc đó
+? Bạn đổi giờ | Can we meet at five instead? | Sure, five works for me.
+? Giờ đó mày bận | How about Monday morning? | Sorry, I'm busy then. How about the afternoon?
+? Phòng khám hỏi lý do | Why do you need to cancel? | Sorry, something came up.
+? Bạn chốt hẹn | So, Friday at noon? | Perfect. See you then.
+> Nói lịch tuần này của mày: ngày nào bận gì, ngày nào rảnh.
+= Đi khám bệnh | Mày đau bụng hai ngày rồi.
+A: So, what's the problem today?
+B: Đau bụng | I have a stomachache.
+A: When did it start?
+B: Hai ngày trước, sau bữa tối | Two days ago, after dinner.
+A: Do you have a fever?
+B: Không, nhưng mệt và không ăn được | No, but I feel tired and I can't eat much.
+A: I'll give you some medicine. Take it twice a day.
+B: Hỏi trước hay sau ăn | Before or after meals?
+* I have a stomachache. | Đau bụng
+* I don't feel well. | Thấy không khỏe
+* It started two days ago. | Bắt đầu từ hai ngày trước
+* It hurts here. | Chỉ chỗ đau
+* I have a fever. | Bị sốt
+* Is it serious? | Hỏi có nặng không
+* How often should I take it? | Hỏi uống thuốc mấy lần
+? Bác sĩ hỏi | Where does it hurt? | It hurts here, in my back.
+? Bác sĩ hỏi dị ứng thuốc | Are you allergic to any medicine? | No, I don't think so.
+? Bạn thấy mày mệt | You look tired. Are you okay? | I don't feel well. I think I have a cold.
+? Bác sĩ khuyên | You need to rest for a few days. | Okay, I will. Thank you, doctor.
+> Kể lần gần nhất mày bị bệnh: triệu chứng, đi khám không, bao lâu thì khỏi.
+= Ở nhà thuốc | Mày mua thuốc ho.
+A: Hi, can I help you?
+B: Hỏi thuốc ho | Do you have anything for a cough?
+A: Yes. Is it for you?
+B: Cho con trai, tám tuổi | No, it's for my son. He's eight.
+A: This syrup is good. One spoon, three times a day.
+B: Hỏi có gây buồn ngủ | Will it make him sleepy?
+A: A little bit, so give it at night too.
+B: Lấy một chai | Okay, I'll take one bottle.
+* Do you have anything for a cough? | Hỏi mua thuốc ho
+* It's for my son. | Mua cho con trai
+* Three times a day. | Uống ngày ba lần
+* Will it make me sleepy? | Sợ thuốc gây buồn ngủ
+* I have a sore throat. | Bị đau họng
+* Get well soon! | Chúc người ta mau khỏe
+* Take care! | Dặn người ta giữ sức khỏe
+? Dược sĩ hỏi | How long have you had this cough? | About three days.
+? Thuốc cần toa | Do you have a prescription? | No, I don't. Is there anything else?
+? Bạn mày bị cảm | I have a terrible cold. | Oh no. Get well soon!
+? Dược sĩ hỏi viên hay siro | Do you want tablets or syrup? | Tablets, please.
+> Bạn mày bị cảm. Khuyên nó 5 điều nên làm.
+= Giao hàng trục trặc | Shipper gọi mà mày không ở nhà.
+A: Hello, I have a package for you.
+B: Mày không ở nhà | Oh, I'm not home right now.
+A: Can I leave it with someone?
+B: Để bảo vệ | Yes, please leave it with the security guard.
+A: Okay. It's twenty dollars, cash on delivery.
+B: Mày trả tiền online rồi | Really? I already paid online.
+A: Let me check. Oh, you're right. Sorry!
+B: Không sao, cảm ơn | No worries. Thank you!
+* I'm not home right now. | Đang không ở nhà
+* Leave it at the door. | Bảo để hàng trước cửa
+* I already paid. | Đã trả tiền rồi
+* My package hasn't arrived. | Hàng mãi chưa tới
+* I got the wrong item. | Nhận nhầm hàng
+* I'll be there in five minutes. | Năm phút nữa có mặt
+* No worries. | Người ta xin lỗi, chuyện nhỏ
+? Shipper không tìm được nhà | I can't find your house. | It's the blue house next to the school.
+? Shipper hẹn giờ | Can I come back at six? | Yes, I'll be home then.
+? Tổng đài hỏi | What's the problem with your order? | I got the wrong size.
+? Shipper đang đứng dưới | I'm downstairs. | Okay, I'll be right down.
+> Gọi khiếu nại: đặt hàng ngày nào, món gì, sai ở đâu, muốn giải quyết thế nào.
+= Cuối tuần của mày | Sáng thứ Hai, đồng nghiệp hỏi thăm.
+A: Hey, how was your weekend?
+B: Vui, gặp bạn cũ | It was great! I met an old friend.
+A: Oh nice! What did you guys do?
+B: Ăn tối rồi đi xem phim | We had dinner and then watched a movie.
+A: Was the movie any good?
+B: Cũng được, nhưng hơi dài | It was okay, but a little too long.
+A: Ha! I just stayed home and slept.
+B: Nghe sướng, mày cũng cần vậy | That sounds perfect. I need that too!
+* How was your weekend? | Hỏi thăm sáng thứ Hai
+* I met an old friend. | Kể đã gặp bạn cũ
+* We had dinner together. | Kể đã ăn tối cùng nhau
+* I just stayed home. | Chỉ ở nhà thôi
+* It was okay. | Tàm tạm
+* That sounds fun! | Nghe người ta kể chuyện vui
+* Nothing special. | Không có gì đặc biệt
+? Cuối tuần mày không làm gì | Did you do anything fun this weekend? | Nothing special. I just stayed home.
+? Bạn kể đi biển | I went to the beach! | That sounds fun! How was the weather?
+? Bạn hỏi tối qua | What did you do last night? | I cooked dinner and went to bed early.
+? Bạn kể cuối tuần tệ | My weekend was terrible. | Oh no, what happened?
+> Kể cuối tuần rồi trong 2 phút. Dùng: First, then, after that, in the end.
+= Chuyện xấu hổ | Mày kể một chuyện quê độ cho bạn nghe.
+A: Why are you laughing?
+B: Hôm qua có chuyện buồn cười | Something funny happened yesterday.
+A: Tell me!
+B: Vẫy tay với bạn, hóa ra người lạ | I waved at my friend, but it was a stranger!
+A: No way! What did you do?
+B: Giả vờ gọi taxi | I pretended to call a taxi.
+A: Ha! Then what happened?
+B: Taxi dừng thật, đành phải lên | A taxi stopped, so I had to get in!
+* Something funny happened yesterday. | Mở đầu chuyện vui hôm qua
+* You won't believe this. | Sắp kể chuyện khó tin
+* No way! | Ngạc nhiên, không tin nổi
+* Then what happened? | Muốn nghe tiếp
+* I was so embarrassed. | Kể lúc đó quê quá
+* I had to leave. | Kể lúc đó buộc phải đi
+* It turned out to be a stranger. | Hóa ra là người lạ
+? Bạn kể chuyện sốc | I saw a famous singer at the market! | No way! Did you talk to her?
+? Bạn kể nửa chừng | And then the lights went out. | Then what happened?
+? Bạn hỏi | What's your most embarrassing moment? | I once called my teacher "Mom."
+? Bạn bị quê | I fell in front of everyone. | Oh no! Are you okay?
+> Kể một chuyện xấu hổ hoặc buồn cười của mày, bắt đầu bằng "You won't believe this."
+= Chuyện gia đình | Alex xem ảnh gia đình mày.
+A: Is this your family?
+B: Ừ, đây là bố mẹ và em gái | Yeah, these are my parents, and that's my sister.
+A: You look like your dad!
+B: Ai cũng nói vậy | Everyone says that!
+A: Are you close to your sister?
+B: Thân, hay cãi nhau nhưng ngày nào cũng nói chuyện | Very. We fight a lot, but we talk every day.
+A: What's she like?
+B: Vui tính, hơi lười | She's funny and a little lazy.
+* You look like your dad. | Nói ai đó giống bố
+* We're very close. | Nói hai người rất thân
+* She's really funny. | Tả người vui tính
+* I have two brothers. | Kể có hai anh em trai
+* What's she like? | Hỏi tính cách cô ấy
+* I miss my family. | Nhớ nhà
+* He's two years older than me. | Anh ấy hơn mày hai tuổi
+? Hỏi anh chị em | Do you have any brothers or sisters? | Yes, I have one sister. She's younger than me.
+? Hỏi bố mẹ | What do your parents do? | They're retired now.
+? Hỏi có hay về quê | How often do you see your family? | About once a month.
+? Bạn kể nhớ nhà | I haven't seen my mom in a year. | You must miss her a lot.
+> Tả một người trong nhà: tuổi, công việc, tính cách, một kỷ niệm.
+= Hồi nhỏ | Mày với Alex kể chuyện tuổi thơ.
+A: What were you like as a kid?
+B: Hồi nhỏ nhút nhát | I was really shy.
+A: Really? I can't imagine that!
+B: Thật, chẳng bao giờ nói trong lớp | It's true. I never talked in class.
+A: What did you do for fun?
+B: Hồi đó hay đá bóng ngoài đường | I used to play soccer in the street.
+A: Do you still play?
+B: Không, giờ bận quá | Not anymore. I'm too busy now.
+* I used to play soccer. | Hồi trước hay đá bóng, giờ không
+* When I was a kid. | Mở đầu chuyện hồi nhỏ
+* Not anymore. | Giờ không còn nữa
+* I was really shy. | Kể hồi đó nhút nhát
+* I grew up in the countryside. | Lớn lên ở quê
+* Those were good times. | Nhớ lại thời vui vẻ
+* I still remember that. | Vẫn còn nhớ chuyện đó
+? Hỏi nơi lớn lên | Where did you grow up? | I grew up in a small town by the sea.
+? Hỏi môn học | What was your favorite subject? | I loved math. I hated history.
+? Hỏi thói quen cũ | Did you use to have long hair? | Yeah, when I was a student!
+? Hỏi còn chơi game không | Do you still play video games? | Not anymore. I don't have time.
+> Kể một ngày bình thường khi mày 10 tuổi. Dùng "I used to..." ít nhất 4 lần.
+= Kể chuyến đi | Mày vừa đi chơi về.
+A: You're back! How was the trip?
+B: Tuyệt, đi Đà Lạt ba ngày | Amazing! We went to Da Lat for three days.
+A: I've never been there. What's it like?
+B: Mát, đẹp, nhiều hoa | It's cool and beautiful, with flowers everywhere.
+A: What was the best part?
+B: Dậy sớm xem mặt trời mọc | We got up early and watched the sunrise.
+A: Wow. Would you go again?
+B: Chắc chắn, bạn nên đi | Definitely. You should go!
+* How was the trip? | Hỏi thăm người vừa đi chơi về
+* I've never been there. | Chưa từng tới đó
+* What's it like? | Hỏi chỗ đó ra sao
+* The best part was the food. | Thích nhất là đồ ăn
+* Definitely. | Chắc chắn rồi
+* It was worth it. | Mệt hay tốn nhưng đáng
+* I can't wait to go back. | Nóng lòng quay lại
+? Hỏi mày từng ra nước ngoài chưa | Have you ever been abroad? | No, not yet. But I really want to.
+? Chuyến đi gặp mưa | How was the weather? | It rained every day, but we had fun.
+? Bạn sắp đi chơi | I'm going to Da Nang tomorrow! | Lucky you! Have a great trip!
+? Hỏi có đắt không | Was it expensive? | A little, but it was worth it.
+> Kể chuyến đi đáng nhớ nhất trong 3 phút: đi đâu, với ai, chuyện gì xảy ra, cảm giác.
+= Rủ đi chơi | Mày rủ Alex đi ăn tối thứ Sáu.
+B: Hỏi thứ Sáu có rảnh không | Hey, are you free on Friday?
+A: I think so. What's up?
+B: Rủ thử quán lẩu mới | Do you want to try the new hot pot place?
+A: Sounds great! What time?
+B: Đề nghị bảy giờ | How about seven?
+A: Can we make it seven thirty? I finish work late.
+B: Được, gặp ở đó | Sure. Let's meet there.
+A: Awesome. I'm looking forward to it!
+* Are you free on Friday? | Hỏi thứ Sáu rảnh không
+* Do you want to come? | Rủ đi cùng
+* How about seven? | Đề nghị bảy giờ
+* Let's meet there. | Hẹn gặp luôn ở đó
+* I'm in! | Hào hứng tham gia
+* I'm looking forward to it. | Mong tới ngày đó
+* Can I bring a friend? | Xin dẫn theo bạn
+? Bạn rủ đi hát, mày thích | We're going to karaoke tonight. Wanna come? | I'm in! What time?
+? Chưa chắc rảnh | Are you coming on Saturday? | I'm not sure yet. I'll let you know.
+? Hỏi điểm hẹn | Where should we meet? | Let's meet at the coffee shop.
+? Bạn muốn dẫn theo người | Can I bring my brother? | Of course! The more the merrier.
+> Rủ bạn đi chơi cuối tuần: làm gì, ở đâu, mấy giờ, ai đi. Nói như gửi tin nhắn thoại.
+= Từ chối khéo | Bạn rủ đi nhậu mà mày không muốn đi.
+A: Hey, we're going out for drinks tonight!
+B: Muốn lắm nhưng không được | I'd love to, but I can't tonight.
+A: Come on! Just one drink!
+B: Mai phải dậy sớm | I have to get up early tomorrow.
+A: Okay, okay. Another time?
+B: Chắc chắn, hẹn tuần sau | For sure. How about next week?
+A: Deal. Next Friday!
+B: Chúc tối nay vui | Great. Have fun tonight!
+* I'd love to, but I can't. | Từ chối lịch sự
+* I have to get up early. | Lý do phải dậy sớm
+* Maybe next time. | Hẹn lần sau
+* Thanks for asking. | Cảm ơn vì đã rủ
+* I'm too tired tonight. | Tối nay mệt quá
+* I already have plans. | Có hẹn trước rồi
+* I'm not really into that. | Không thích món đó lắm
+? Đồng nghiệp nhờ làm hộ, mày bận | Can you work for me this Sunday? | Sorry, I can't. I already have plans.
+? Bạn rủ xem phim ma, mày không thích | Let's watch a horror movie! | I'm not really into horror. How about a comedy?
+? Bạn mượn tiền, mày không tiện | Could you lend me some money? | I'm sorry, I can't right now.
+? Bạn nài nỉ | Please? It'll be fun! | I really can't. Maybe next time.
+> Từ chối 5 lời mời khác nhau, mỗi cái một lý do và một đề nghị thay thế.
+= Chọn quán, chọn phim | Hai đứa chưa thống nhất tối nay làm gì.
+A: So, what do you feel like doing?
+B: Sao cũng được, còn mày | I don't mind. What about you?
+A: We could see a movie or go bowling.
+B: Muốn xem phim hơn | I'd rather see a movie.
+A: Okay. Action or comedy?
+B: Hài, tuần này căng quá | Comedy. It's been a long week.
+A: There's one at eight. Should we eat first?
+B: Ý hay, mày đói lắm rồi | Good idea. I'm starving!
+* I don't mind. | Sao cũng được
+* It's up to you. | Nhường người ta quyết
+* I'd rather stay home. | Thích ở nhà hơn
+* What do you feel like eating? | Hỏi thèm ăn gì
+* Good idea! | Khen ý hay
+* I'm starving. | Đói lắm rồi
+* It's been a long week. | Than tuần này mệt mỏi
+? Nhường bạn chọn | Pizza or noodles? | It's up to you.
+? Muốn ở nhà | Should we go out tonight? | I'd rather stay home.
+? Bạn đề nghị đi bộ | It's nice out. Let's walk. | Good idea!
+? Quán đóng cửa | Oh no, it's closed! | No problem. Let's find somewhere else.
+> Lên kế hoạch một ngày cho bạn nước ngoài ghé chơi: sáng, trưa, chiều, tối.
+= Trễ hẹn | Mày trễ 20 phút, Alex đang chờ.
+A: Hey, where are you?
+B: Xin lỗi, đang kẹt xe | I'm so sorry! I'm stuck in traffic.
+A: Oh no. How long will you be?
+B: Khoảng 20 phút | About twenty minutes.
+A: Okay, I'll get us a table.
+B: Cảm ơn, bảo gọi món trước đi | Thanks! Go ahead and order.
+A: You made it! I was getting worried.
+B: Xin lỗi để đợi, bữa này mày bao | Sorry to keep you waiting. Dinner's on me!
+* I'm running late. | Báo sẽ trễ
+* I'm stuck in traffic. | Đang kẹt xe
+* I'm on my way. | Đang trên đường tới
+* I'm almost there. | Sắp tới rồi
+* Sorry to keep you waiting. | Xin lỗi vì để chờ
+* Take your time. | Bảo người ta cứ từ từ
+* You made it! | Mừng vì người ta đã tới
+? Bạn báo trễ, mày thoải mái | I'm running ten minutes late! | No worries. Take your time.
+? Bạn hỏi mày tới đâu | Are you close? | Yes, I'm almost there!
+? Mày quên hẹn | Did you forget our lunch? | Oh no! I'm so sorry. I completely forgot.
+? Bạn chờ lâu, hơi bực | I've been here for an hour! | I'm really sorry. My bike broke down.
+> Diễn 3 cuộc gọi báo trễ với 3 lý do khác nhau.
+= Mời về nhà dịp Tết | Alex tới nhà mày ăn Tết.
+A: Hi! Thanks for having me!
+B: Mời vào, cứ tự nhiên | Come on in! Make yourself at home.
+A: I brought some fruit for your family.
+B: Cảm ơn, khách sáo quá | Oh, you didn't have to! Thank you.
+A: Everything smells amazing. What's this?
+B: Bánh chưng, làm từ nếp và thịt | It's a Tet cake. It's made with rice and pork.
+A: It's delicious! What do you usually do for Tet?
+B: Thăm họ hàng và lì xì trẻ con | We visit family and give kids lucky money.
+* Come on in! | Mời khách vào nhà
+* Make yourself at home. | Bảo khách cứ tự nhiên
+* You didn't have to! | Khách tặng quà, mày ngại
+* Help yourself. | Mời khách tự lấy đồ ăn
+* Do you want some more? | Mời ăn thêm
+* It's made with rice and pork. | Giải thích món làm từ gì
+* Happy New Year! | Chúc năm mới
+? Khách no rồi mà còn thức ăn | I'm so full! | Are you sure? There's a lot left!
+? Khách hỏi phòng vệ sinh | Can I use your bathroom? | Of course. It's down the hall.
+? Khách khen nhà | Your home is beautiful! | Thank you! That's so kind of you.
+? Khách xin về | It's getting late. I should go. | Thanks for coming! Get home safe.
+> Giải thích Tết cho người nước ngoài: khi nào, ăn gì, làm gì, mày thích gì nhất.
+= Hàng xóm ồn ào | 11 giờ đêm, nhà bên mở nhạc to.
+A: Oh, hey! What's up?
+B: Xin lỗi làm phiền, nhạc hơi to | Hi, sorry to bother you, but the music is a little loud.
+A: Oh! I didn't realize. We're having a party.
+B: Không sao, nhưng mai mày làm sớm | That's okay, but I have work early tomorrow.
+A: Of course. I'll turn it down.
+B: Cảm ơn nhiều | Thanks, I really appreciate it.
+A: Sorry again. Do you want some cake?
+B: Đùa: có bánh thì tha | Well, if there's cake, I forgive you!
+* Sorry to bother you. | Mở lời khi phải làm phiền
+* It's a little loud. | Phàn nàn ồn một cách nhẹ nhàng
+* Could you turn it down? | Nhờ vặn nhỏ lại
+* I really appreciate it. | Cảm ơn thật lòng
+* I didn't realize. | Mày không biết là mình gây phiền
+* It won't happen again. | Hứa không tái phạm
+* I can't sleep. | Than không ngủ được
+? Hàng xóm than chó mày sủa | Your dog barks all night. | I'm so sorry. It won't happen again.
+? Người bên cạnh hút thuốc | Is something wrong? | Sorry, could you smoke outside?
+? Có người đậu xe chắn cửa | Is this your house? | Yes. Could you move your car, please?
+? Hàng xóm nhờ vặn nhỏ TV | Your TV is really loud. | Oh, I didn't realize! I'll turn it down.
+> Có 3 chuyện hàng xóm làm mày khó chịu. Nói từng chuyện thật lịch sự.
+= Mạng hỏng | Mày gọi tổng đài vì mất mạng.
+A: Technical support, how can I help?
+B: Mạng không vào được | Hi, my internet isn't working.
+A: When did the problem start?
+B: Từ sáng nay | It started this morning.
+A: Have you tried restarting the router?
+B: Thử hai lần rồi, vẫn không được | Yes, twice. It still doesn't work.
+A: Okay, we can send someone tomorrow.
+B: Cần mạng hôm nay, có sớm hơn không | I need it today. Can you come any sooner?
+* My internet isn't working. | Mạng bị hỏng
+* It keeps turning off. | Máy cứ tự tắt hoài
+* I tried that already. | Đã thử cách đó rồi
+* It still doesn't work. | Vẫn không được
+* Can you come any sooner? | Muốn thợ tới sớm hơn
+* Can you fix it? | Hỏi sửa được không
+* It's working now! | Báo là được rồi
+? Kỹ thuật viên hỏi | Is it plugged in? | Yes, I already checked that.
+? Kỹ thuật viên hẹn | Someone will be there by five. | Great, thank you so much.
+? Kỹ thuật viên hỏi kết quả | Is it better now? | Yes, it's working now!
+? Họ bắt chờ máy | Can you hold for a few minutes? | Okay, but I've been waiting for a while.
+> Tả một món đồ trong nhà từng hỏng: hỏng sao, mày thử gì, ai sửa.
+= Sửa điện thoại | Mày làm rơi điện thoại.
+A: Hi, what happened to your phone?
+B: Làm rơi, vỡ màn hình | I dropped it, and the screen cracked.
+A: Ouch. Does it still turn on?
+B: Có, nhưng cảm ứng không ăn | Yes, but the touch screen doesn't work.
+A: It'll cost about eighty dollars.
+B: Hỏi mất bao lâu | How long will it take?
+A: You can pick it up tomorrow.
+B: Hỏi dữ liệu có mất không | Will I lose my photos?
+* I dropped it. | Làm rơi đồ
+* The screen cracked. | Màn hình bị nứt
+* How much will it cost? | Hỏi chi phí sửa
+* When can I pick it up? | Hỏi khi nào lấy được
+* It's not worth it. | Không đáng tiền sửa
+* My battery is dead. | Hết pin
+* Can I borrow your charger? | Mượn sạc
+? Giá sửa quá cao | It'll be three hundred dollars. | That's too much. It's not worth it.
+? Bạn hỏi sao không nghe máy | Why didn't you answer? | Sorry, my battery died.
+? Thợ hỏi bảo hành | Is it still under warranty? | I think so. I bought it last year.
+? Thợ báo thêm 2 ngày | We need two more days. | Okay. Please call me when it's ready.
+> Nếu mất điện thoại một tuần, đời mày sẽ ra sao? Nói 2 phút.
+= Nhờ giúp đỡ | Mày sắp chuyển nhà, nhờ Alex.
+B: Hỏi nhờ được không | Hey, can you do me a favor?
+A: Sure, what is it?
+B: Thứ Bảy chuyển nhà, cần người phụ | I'm moving on Saturday, and I need some help.
+A: No problem. What time?
+B: Khoảng chín giờ, nếu được | Around nine, if that's okay.
+A: I'll be there. Should I bring anything?
+B: Chỉ cần mang sức thôi | Just your strong arms!
+A: Ha! You owe me lunch.
+* Can you do me a favor? | Mở lời nhờ vả
+* I need some help. | Cần giúp
+* Could you give me a hand? | Nhờ phụ một tay
+* If that's okay. | Thêm vào cho lịch sự: nếu được
+* I owe you one. | Mang ơn người ta một lần
+* Let me help you. | Chủ động giúp
+* I can do it myself. | Tự làm được
+? Thấy người xách đồ nặng | These bags are so heavy! | Let me help you.
+? Bạn nhờ trông mèo | Can you watch my cat this weekend? | Sure, no problem. I love cats.
+? Người ta giúp xong | There, all done! | Thank you so much! I owe you one.
+? Người ta đề nghị giúp, mày không cần | Do you need a hand? | I'm okay, thanks. I can do it myself.
+> Nhờ 5 người 5 việc khác nhau, từ việc nhỏ tới việc lớn.
+= Mất ví | Mày để quên ví ở quán.
+A: Are you all right? You look worried.
+B: Không thấy ví đâu | I can't find my wallet!
+A: When did you last have it?
+B: Lúc trả tiền ăn trưa | When I paid for lunch.
+A: Maybe you left it at the restaurant.
+B: Có lý, để gọi cho họ | You're right. Let me call them.
+A: So? Do they have it?
+B: Có, may quá | Yes, they found it! What a relief!
+* I can't find my wallet. | Tìm không thấy ví
+* I left it at the restaurant. | Để quên ở quán
+* Have you seen my keys? | Hỏi có thấy chìa khóa không
+* What a relief! | Thở phào
+* Calm down. | Trấn an người đang hoảng
+* I looked everywhere. | Tìm khắp nơi rồi
+* It was stolen. | Bị mất trộm
+? Công an hỏi | What was in your wallet? | Some money, my ID, and two cards.
+? Bạn hoảng vì mất chìa khóa | I lost my keys! | Calm down. When did you last have them?
+? Nhặt được đồ người ta | Oh, that's my phone! | Here you go. It was under the table.
+? Bạn tìm thấy đồ | I found it in my car! | What a relief!
+> Kể một lần mày làm mất đồ: mất gì, tìm sao, kết quả.
+= Bàn về phim | Hai đứa vừa xem phim xong.
+A: So, what did you think?
+B: Rất thích, diễn viên giỏi | I loved it! The actors were great.
+A: Really? I thought it was kind of boring.
+B: Đoạn đầu thì chậm thật | Well, the beginning was a bit slow.
+A: Right? But the ending was good.
+B: Đồng ý, bất ngờ luôn | I agree. I didn't see that coming!
+A: Would you watch it again?
+B: Chắc không, một lần đủ rồi | Probably not. Once is enough.
+* What did you think? | Hỏi cảm nhận sau khi xem
+* I loved it! | Rất thích
+* It was kind of boring. | Hơi chán
+* I didn't see that coming. | Bất ngờ với diễn biến
+* Probably not. | Chắc là không
+* It's about a family. | Tóm tắt phim nói về gia đình
+* It's worth watching. | Khuyên nên xem
+? Bạn hỏi phim nói về gì | What's it about? | It's about a boy and his dog.
+? Bạn chê phim mày thích | That movie was terrible! | Really? I actually liked it.
+? Bạn nhờ gợi ý | Seen anything good lately? | Yeah, I saw a great comedy last week.
+? Bạn sắp kể đoạn kết | And at the end, he... | Stop! Don't tell me!
+> Kể một phim mày thích: về gì, vì sao hay, ai nên xem. Đừng lộ kết!
+= Đồng ý và phản đối | Hai người bàn chuyện học online.
+A: I think online classes are better.
+B: Không chắc, thích học trực tiếp | I'm not so sure. I like real classrooms.
+A: But you save so much time!
+B: Đúng, nhưng dễ mất tập trung | That's true, but it's easy to lose focus.
+A: Good point. Maybe a mix is best.
+B: Đồng ý hoàn toàn | I totally agree.
+A: See? We agree on something!
+B: Đùa: lần đầu tiên luôn | For the first time ever!
+* I'm not so sure. | Không đồng ý, nói nhẹ
+* That's true, but it's expensive. | Công nhận rồi phản đối vì đắt
+* Good point. | Khen người ta nói có lý
+* I totally agree. | Đồng ý hoàn toàn
+* I don't think so. | Không nghĩ vậy
+* It depends. | Còn tùy
+* In my opinion, it's too long. | Nêu ý kiến riêng: dài quá
+? Câu hỏi còn tùy | Is it better to rent or buy a house? | It depends. Buying is expensive.
+? Mày không đồng ý | Money makes people happy. | I'm not so sure. Friends matter more.
+? Bạn nói rất đúng | We spend too much time on our phones. | I totally agree.
+? Bạn hỏi ý | Do you think English is hard? | Speaking is hard, but reading is okay.
+> Nêu ý kiến: "Trẻ em có nên dùng điện thoại?" Nói cả mặt tốt lẫn xấu.
+= Khuyên bạn | Bạn mày mất ngủ và căng thẳng.
+A: I haven't been sleeping well.
+B: Hỏi có chuyện gì | Oh no. What's going on?
+A: I'm just worried about everything.
+B: Khuyên thử tập thể dục | Maybe you should try exercising.
+A: I don't have the energy.
+B: Đi bộ ngắn cũng có ích | Even a short walk can help.
+A: You're probably right.
+B: Rủ mai đi cùng | Let's go together tomorrow.
+* What's going on? | Hỏi có chuyện gì vậy
+* Maybe you should try walking. | Khuyên nhẹ nhàng nên đi bộ
+* Why don't you talk to him? | Gợi ý nói chuyện với anh ta
+* If I were you, I'd wait. | Nếu là mày thì sẽ chờ
+* Don't worry too much. | Bảo đừng lo quá
+* It'll be okay. | An ủi rồi sẽ ổn
+* I'm here for you. | Nói luôn ở bên bạn
+? Bạn cãi nhau với người yêu | My girlfriend is angry with me. | Why don't you say sorry?
+? Bạn muốn nghỉ việc | I want to quit my job. | If I were you, I'd find a new one first.
+? Bạn hỏi cách học tiếng Anh | How can I learn faster? | You should practice speaking every day.
+? Bạn lo phỏng vấn | My interview is tomorrow! | Don't worry too much. You'll do great.
+> Bạn mày muốn bỏ thuốc hoặc giảm cân. Cho 6 lời khuyên bằng 6 kiểu câu khác nhau.
+= Thành phố hay quê | Alex hỏi mày thích sống ở đâu.
+A: Would you rather live in the city or the countryside?
+B: Khó quá, chắc là quê | That's a tough one. Maybe the countryside.
+A: Why? Isn't it boring?
+B: Yên tĩnh hơn, không khí sạch hơn | It's quieter, and the air is cleaner.
+A: But there are more jobs in the city.
+B: Đúng, nên giờ mày sống ở đây | True. That's why I live here now.
+A: So you'd move back one day?
+B: Hy vọng vậy, khi già | I hope so, when I'm older.
+* That's a tough one. | Câu hỏi khó chọn
+* It's quieter than the city. | So sánh yên hơn thành phố
+* That's why I live here. | Nói đó là lý do sống ở đây
+* I hope so. | Hy vọng vậy
+* I prefer tea. | Thích trà hơn
+* The problem is the traffic. | Vấn đề là giao thông
+* On the other hand, it's cheap. | Mặt khác thì rẻ
+? Chọn một trong hai | Cats or dogs? | Dogs, definitely. They're more friendly.
+? Hỏi mặt xấu của thành phố | What don't you like about the city? | The traffic. It's terrible.
+? Hỏi mùa | Do you prefer summer or winter? | Winter. I hate the heat.
+? Hỏi tương lai | Will you stay here forever? | I hope not!
+> So sánh thành phố và quê: ít nhất 3 điểm mỗi bên, rồi chốt ý mày.
+= Dung hòa | Hai người tính du lịch mà khác ý.
+A: I want to go to the beach.
+B: Lại biển? mày muốn lên núi | Again? I was hoping for the mountains.
+A: But it's too cold up there!
+B: Hiểu, hay đi chỗ có cả hai | I see what you mean. How about somewhere with both?
+A: Is there a place like that?
+B: Có, có đảo có cả núi | Yeah, there's an island with mountains.
+A: Hmm, you've convinced me.
+B: Tuyệt, để mày đặt vé | Great! I'll book the tickets.
+* I see what you mean. | Hiểu ý người ta dù khác ý
+* I was hoping for the mountains. | Vốn mong đi núi
+* How about both? | Đề nghị cả hai
+* Let's compromise. | Đề nghị mỗi bên nhường một chút
+* You've convinced me. | Bị thuyết phục
+* I changed my mind. | Đổi ý
+* That's fair. | Công nhận vậy là công bằng
+? Bạn chia việc: nó nấu, mày rửa | I'll cook, and you wash the dishes. | That's fair.
+? Mày đổi ý | I thought you wanted pizza. | I did, but I changed my mind.
+? Bạn muốn 2 tuần, mày chỉ có 1 tuần | Let's go for two weeks! | I only have one week. How about ten days?
+? Bạn thuyết phục mày | It's cheaper and closer. | Okay, you've convinced me.
+> Diễn hai vai: vợ chồng hoặc bạn bè bất đồng về việc tiêu tiền thưởng, cuối cùng thống nhất.
+= Phim bộ đang xem | Bạn hỏi dạo này xem gì.
+A: Are you watching anything good these days?
+B: Đang nghiện một phim trinh thám | Yeah, I'm hooked on a crime show.
+A: What's it about?
+B: Cảnh sát tìm con gái mất tích | It's about a cop looking for his daughter.
+A: Ooh. How many episodes are there?
+B: Mười, xem sáu tập trong một đêm | Ten. I watched six in one night!
+A: You're crazy! Is it scary?
+B: Hơi, đừng xem một mình | A bit. Don't watch it alone.
+* I'm hooked on this show. | Nghiện phim này
+* I couldn't stop watching. | Không ngừng xem được
+* It's not my thing. | Không phải gu của mày
+* I'm on episode six. | Đang xem tới tập sáu
+* No spoilers! | Cấm tiết lộ nội dung
+* I'll check it out. | Hứa sẽ xem thử
+* Everyone's talking about it. | Ai cũng đang bàn về nó
+? Bạn giới thiệu phim | You have to watch this show! | Okay, I'll check it out.
+? Bạn thích nhạc rock, mày không | Do you like rock music? | Not really. It's not my thing.
+? Hỏi xem tới đâu | Did you finish the show? | Not yet. No spoilers!
+? Hỏi vì sao mệt | Why are you so tired? | I stayed up late watching TV.
+> Giới thiệu phim, kênh YouTube hoặc bài hát mày mê, thuyết phục bạn thử.
+= Nấu ăn | Alex muốn học nấu món Việt.
+A: This is so good! Did you make it?
+B: Ừ, công thức của mẹ | Yeah, it's my mom's recipe.
+A: Is it hard to make?
+B: Không, dễ lắm, chỉ cần trứng và hành | No, it's easy. You just need eggs and onions.
+A: What do you do first?
+B: Thái hành rồi chiên | First, cut the onions, then fry them.
+A: And then add the eggs?
+B: Đúng, thêm chút nước mắm | Exactly. And add a little fish sauce.
+* It's my mom's recipe. | Khoe công thức của mẹ
+* First, cut the onions. | Hướng dẫn bước đầu
+* Then add the eggs. | Hướng dẫn bước tiếp
+* It smells amazing. | Khen thơm
+* It needs more salt. | Món hơi nhạt
+* I'm a terrible cook. | Tự nhận nấu dở
+* It's easy to make. | Nói dễ làm
+? Bạn hỏi mày nấu ăn không | Do you cook often? | Only on weekends. I usually eat out.
+? Bạn nhờ nếm thử | How does it taste? | It's good, but it needs more salt.
+? Hỏi món mày giỏi nhất | What's your best dish? | Fried rice! It's easy and delicious.
+? Bạn làm cháy đồ ăn | I burned the rice! | Don't worry. Let's order something.
+> Hướng dẫn nấu một món mày biết làm, từng bước một.
+= Sức khỏe, giấc ngủ | Hai đứa than nhau chuyện sức khỏe.
+A: You look different. Did you lose weight?
+B: Ừ, giảm ba ký | Yeah, I lost three kilos!
+A: Wow, how?
+B: Bỏ nước ngọt, tối nào cũng đi bộ | I stopped drinking soda, and I walk every evening.
+A: I should do that. I'm so out of shape.
+B: Bắt đầu từ từ thôi | Just start small.
+A: How long did it take?
+B: Hai tháng, không dễ | Two months. It wasn't easy.
+* I'm out of shape. | Thể lực kém
+* Start small. | Khuyên bắt đầu từ việc nhỏ
+* I'm trying to eat healthier. | Đang cố ăn uống lành mạnh
+* I gave up soda. | Đã bỏ nước ngọt
+* I didn't sleep well. | Ngủ không ngon
+* I need a break. | Cần nghỉ ngơi
+* Keep it up! | Động viên cứ tiếp tục
+? Bạn khoe tập gym một tháng | I've been to the gym every day this month! | Wow, keep it up!
+? Bạn mời nước ngọt | Want a soda? | No, thanks. I'm trying to eat healthier.
+? Hỏi giấc ngủ | How many hours do you sleep? | About six. It's not enough.
+? Bạn làm việc quá sức | I've worked twelve days in a row. | You need a break!
+> Kể thói quen tốt và xấu của mày, muốn thay đổi gì trong 3 tháng tới.
+= Chuyện tiền bạc | Cuối tháng, hai đứa đều hết tiền.
+A: Want to go shopping this weekend?
+B: Không được, cháy túi | I can't. I'm broke until payday.
+A: Me too, honestly. Where does it all go?
+B: Tiền nhà, ăn, và cà phê | Rent, food, and way too much coffee.
+A: I'm trying to save, but it's hard.
+B: Mày viết hết chi tiêu ra | I write down everything I spend.
+A: Does it help?
+B: Có, thấy sợ mà hiệu quả | Yeah. It's scary, but it works!
+* I'm broke. | Cháy túi
+* I can't afford it. | Không đủ tiền mua
+* I'm saving up for a bike. | Đang để dành mua xe
+* It's a waste of money. | Phí tiền
+* It works! | Cách này hiệu quả
+* I'll pay you back. | Hứa trả lại tiền
+* That's a good deal. | Khen giá hời
+? Bạn rủ mua điện thoại mới | You should get the new phone! | I can't afford it right now.
+? Bạn trả lại tiền | Here's the money I owe you. | Thanks! I almost forgot.
+? Bạn khoe mua rẻ | I got this for five dollars! | Wow, that's a good deal!
+? Hỏi nếu trúng số | What would you do with a million dollars? | I'd buy a house for my parents.
+> Nếu có một tỷ đồng mày sẽ làm gì? Nói 2 phút, dùng "I'd...".
+= Công việc mệt mỏi | Bạn hỏi thăm chuyện đi làm.
+A: How's work going?
+B: Bận kinh khủng | It's been crazy busy.
+A: Is your boss still giving you a hard time?
+B: Ừ, hôm qua gọi lúc mười giờ đêm | Yeah, he called me at ten last night!
+A: That's not okay. Did you answer?
+B: Không, giả vờ ngủ | No, I pretended to be asleep.
+A: Ha! Good for you.
+B: Cần đi nghỉ thật rồi | I really need a vacation.
+* It's been crazy busy. | Dạo này bận điên lên
+* I need a vacation. | Cần đi nghỉ
+* I'm tired of this. | Chán ngấy chuyện này
+* That's not okay. | Nói chuyện đó không chấp nhận được
+* Good for you! | Khen bạn làm đúng, mừng cho bạn
+* I got a day off. | Được nghỉ một ngày
+* Same here. | Mày cũng vậy
+? Bạn than | I hate Mondays. | Same here.
+? Hỏi có thích việc không | Do you like your job? | Most of the time. The people are nice.
+? Bạn dám nói thẳng với sếp | I finally talked to my boss. | Good for you! What did he say?
+? Hỏi sao vui thế | Why are you so happy today? | I got a day off tomorrow!
+> Tả một ngày làm việc của mày từ sáng tới tối, có than thở và có chuyện vui.
+= Chuyện tình cảm | Bạn mày thích một người.
+A: Can I tell you a secret?
+B: Tất nhiên, không kể ai | Of course. I won't tell anyone.
+A: I have a crush on someone at work.
+B: Thật hả, ai vậy | Really? Who is it?
+A: Linda. But I'm too nervous to talk to her.
+B: Cứ rủ đi cà phê thôi | Just ask her out for coffee.
+A: What if she says no?
+B: Thì ít ra cũng biết | Then at least you'll know.
+* I won't tell anyone. | Hứa giữ bí mật
+* Ask her out. | Xúi bạn rủ cô ấy đi chơi
+* They broke up. | Hai người chia tay rồi
+* We've been together for two years. | Quen nhau được hai năm
+* How did you two meet? | Hỏi hai người quen nhau sao
+* What if she says no? | Lo bị từ chối
+* I'm happy for you! | Mừng cho bạn
+? Bạn báo có người yêu | I'm seeing someone! | I'm happy for you! How did you meet?
+? Bạn mới chia tay | We broke up last night. | I'm so sorry. Do you want to talk?
+? Hỏi mày độc thân không | Are you seeing anyone? | No, I'm single right now.
+? Bạn lo buổi hẹn đầu | What should I wear on my date? | Just be yourself. Wear something comfortable.
+> Kể chuyện hai người (mày, bạn, hoặc bố mẹ) gặp nhau thế nào.
+= Tám chuyện hàng xóm | Alex có tin nóng.
+A: Did you hear about the couple upstairs?
+B: Chưa, chuyện gì | No, what happened?
+A: Apparently, they won the lottery!
+B: Đùa à, ai nói | You're kidding! Who told you?
+A: The security guard. And they're moving out.
+B: Hèn gì mua xe mới | No wonder they bought a new car!
+A: Right? Don't tell anyone, though.
+B: Yên tâm | My lips are sealed.
+* Did you hear about the couple upstairs? | Mở đầu chuyện tám về cặp đôi tầng trên
+* You're kidding! | Đùa hả
+* Who told you? | Hỏi ai nói
+* No wonder. | Hèn gì
+* I heard they're moving. | Nghe nói họ sắp dọn đi
+* I have no idea. | Chịu, không biết
+* It's none of my business. | Không phải chuyện của mày
+? Bạn tung tin | The boss is leaving next month! | You're kidding! Who told you?
+? Bạn hỏi chuyện mày không biết | Why are they moving? | I have no idea.
+? Bạn nói thức cả đêm | I didn't sleep at all. | No wonder you look tired.
+? Mày không muốn tám | Do you think they're getting divorced? | I don't know. It's none of my business.
+> Kể một tin mày nghe gần đây (bạn bè, báo, mạng) bằng "I heard...".
+= Tin vui | Alex vừa được nhận việc.
+A: Guess what! I got the job!
+B: Chúc mừng | Congratulations! That's amazing!
+A: Thanks! I still can't believe it.
+B: Xứng đáng, đã cố nhiều | You deserve it. You worked so hard.
+A: I start next Monday.
+B: Hỏi hồi hộp không | Are you nervous?
+A: A little, but mostly excited.
+B: Phải ăn mừng thôi | We should celebrate!
+* Guess what! | Sắp báo tin
+* Congratulations! | Chúc mừng
+* You deserve it. | Nói bạn xứng đáng
+* We should celebrate! | Rủ ăn mừng
+* I'm so proud of you. | Tự hào về bạn
+* I can't believe it! | Không tin nổi, vui quá
+* Good luck! | Chúc may mắn
+? Bạn sắp cưới | We're getting married! | Congratulations! When's the wedding?
+? Bạn đậu bằng lái | I passed my driving test! | That's great! You deserve it.
+? Bạn đố tin | Guess what! | What? Tell me!
+? Bạn sắp thi | My exam is in an hour. | Good luck! You'll do great.
+> Báo 3 tin vui khác nhau và diễn luôn phản ứng của người nghe.
+= Tin buồn, an ủi | Bạn mày vừa mất con chó.
+A: Sorry I didn't call you back.
+B: Không sao, hỏi có ổn không | That's okay. Is everything all right?
+A: Not really. My dog died last night.
+B: Chia buồn | Oh no. I'm so sorry to hear that.
+A: He was fourteen. I've had him since I was a kid.
+B: Chắc khó khăn lắm | That must be really hard.
+A: Yeah. The house feels so empty.
+B: Mày có mặt nếu cần | I'm here if you want to talk.
+* I'm so sorry to hear that. | Chia buồn khi nghe tin xấu
+* That must be really hard. | Thông cảm chuyện khó khăn
+* Is everything all right? | Hỏi mọi chuyện ổn không
+* I know how you feel. | Hiểu cảm giác đó
+* Take all the time you need. | Cứ từ từ, không vội
+* Cheer up! | Động viên bạn vui lên
+* Things will get better. | Mọi chuyện sẽ tốt hơn
+? Bạn mất việc | I lost my job today. | I'm so sorry to hear that. What happened?
+? Bà của bạn nằm viện | My grandma is in the hospital. | Oh no. I hope she gets better soon.
+? Bạn thi rớt | I failed the test again. | Don't give up. You'll get it next time.
+? Bạn hủy hẹn vì buồn | I don't feel like going out. | I understand. Take all the time you need.
+> Nhắn thoại an ủi một người bạn đang gặp chuyện buồn, 1-2 phút.
+= Ước mơ, dự định | Đêm khuya, hai đứa nói chuyện tương lai.
+A: Where do you see yourself in five years?
+B: Chưa chắc, muốn mở quán nhỏ | I'm not sure, but I want to open a small cafe.
+A: Really? I love that!
+B: Mơ từ hồi sinh viên | I've wanted to do it since college.
+A: So what's stopping you?
+B: Tiền, và hơi sợ | Money. And I'm a little scared.
+A: You'll never know if you don't try.
+B: Đúng, năm sau sẽ bắt đầu | You're right. I'm going to start next year.
+* I want to open a cafe. | Muốn mở quán cà phê
+* I'm going to start next year. | Dự định năm sau bắt đầu
+* I've always wanted to travel. | Luôn muốn đi du lịch
+* What's stopping you? | Hỏi điều gì cản trở
+* It's now or never. | Bây giờ hoặc không bao giờ
+* I'm thinking about moving. | Đang tính chuyện chuyển đi
+* One day, I will. | Một ngày nào đó sẽ làm
+? Hỏi kế hoạch năm nay | Any plans for this year? | Yes, I'm going to learn to drive.
+? Bạn muốn đổi nghề | I'm thinking about becoming a chef. | I love that! What's stopping you?
+? Hỏi vì sao học tiếng Anh | Why are you learning English? | I want to travel and make new friends.
+? Hỏi ước mơ hồi bé | What did you want to be as a kid? | I wanted to be a pilot.
+> Nói về cuộc sống mày muốn có sau 5 năm: ở đâu, làm gì, với ai.
+= Nói nhanh, nói tắt | Bạn bè Alex nói toàn "gonna", "wanna". Nghe thật kỹ.
+A: Whatcha doing tonight?
+B: Chưa biết, chắc ở nhà | Dunno. I'm probably gonna stay home.
+A: Wanna grab a bite?
+B: Được, phải tắm cái đã | Sure, but I gotta take a shower first.
+A: Cool. Gimme a call when you're ready.
+B: Ok, cho mày nửa tiếng | Will do. Gimme half an hour.
+A: We're kinda hungry, so hurry up!
+B: Rồi rồi, đang đi đây | Okay, okay, I'm coming!
+* I'm gonna stay home. | Định ở nhà (nói tắt)
+* Wanna grab a bite? | Rủ đi ăn gì đó (nói tắt)
+* I gotta go. | Phải đi đây (nói tắt)
+* Gimme a minute. | Chờ chút (nói tắt)
+* I'm kinda tired. | Hơi mệt (nói tắt)
+* Will do. | Được nhờ việc, sẽ làm
+* Hurry up! | Giục nhanh lên
+? Bạn rủ | Wanna watch the game? | Yeah! What time does it start?
+? Bạn giục | Hurry up, we're late! | Gimme a minute! I'm coming!
+? Bạn dặn | Lemme know when you get home. | Will do!
+? Bạn hỏi | You gonna eat that? | No, go ahead. I'm full.
+> Kể kế hoạch tối nay toàn bằng gonna, wanna, gotta, kinda.
+= Hiểu lầm | Hai đứa hẹn mà mỗi đứa chờ một nơi.
+A: Where are you? I've been waiting for ages!
+B: Mày cũng đang ở đây | What do you mean? I'm here too!
+A: I'm at the front gate. I don't see you.
+B: Cổng trước? tưởng cổng sau | The front gate? I thought you said the back gate!
+A: No! I said front!
+B: Lỗi mày, nghe nhầm | My bad. I must have heard you wrong.
+A: Ha, it's fine. Stay there. I'll come to you.
+B: Ok, mày mặc áo đỏ | Okay. I'm wearing a red shirt.
+* What do you mean? | Không hiểu ý người ta
+* My bad. | Nhận lỗi, chuyện nhỏ
+* I thought you said Monday. | Tưởng bạn nói thứ Hai
+* That's not what I meant. | Ý mày không phải vậy
+* It was a misunderstanding. | Chỉ là hiểu lầm
+* Let me explain. | Xin giải thích
+* Never mind. | Thôi bỏ qua đi
+? Bạn hiểu sai lời mày | Are you saying I'm fat? | No! That's not what I meant!
+? Bạn nhầm ngày | The party was yesterday! | Really? I thought it was today.
+? Bạn nghe không rõ chuyện không quan trọng | Sorry, what did you say? | Never mind. It's not important.
+? Bạn giận | Why didn't you invite me? | Let me explain. I thought you were away.
+> Kể một lần mày bị hiểu lầm hoặc hiểu lầm người khác.
+= Chuyện khẩn | Mày thấy một người ngã xe.
+B: Hỏi người ta có sao không | Hey, are you okay?
+A: I think I hurt my leg.
+B: Đừng cử động, mày gọi cấp cứu | Don't move. I'll call an ambulance.
+A: Thank you. My phone is broken.
+B: Hỏi có cần gọi ai không | Do you want me to call someone?
+A: Yes, my wife. Here's her number.
+B: Họ đang tới, cố lên | They're on the way. Hang in there.
+A: You're so kind. Thank you.
+* Are you hurt? | Hỏi có bị thương không
+* Don't move. | Bảo đừng cử động
+* Call an ambulance! | Kêu gọi cấp cứu
+* Hang in there. | Động viên cố chịu
+* Watch out! | Cảnh báo nguy hiểm
+* Someone help! | Kêu cứu
+* There's been an accident. | Báo có tai nạn
+? Tổng đài khẩn cấp hỏi | What's your emergency? | There's been an accident. A man is hurt.
+? Tổng đài hỏi vị trí | Where are you? | On Main Street, in front of the bank.
+? Người ta ngã | Ouch! I fell! | Are you hurt? Let me help you.
+? Có mùi khói | Do you smell that? | Yes, it's smoke! Let's get out!
+> Gọi báo tai nạn: ở đâu, chuyện gì, mấy người, tình trạng ra sao.
+= Đùa giỡn | Alex trêu tóc mới của mày.
+A: Whoa, what happened to your hair?
+B: Xấu lắm hả | Is it that bad?
+A: No, no! You look like a movie star.
+B: Phim nào, phim ma à | Which movie? A horror movie?
+A: Ha! I'm just teasing. It looks good.
+B: Cảm ơn, mày trả đắt cho cái này | Thanks. I paid a lot for this disaster!
+A: Can I touch it?
+B: Mơ đi | In your dreams!
+* I'm just kidding. | Nói chỉ đùa thôi
+* Is it that bad? | Hỏi tệ tới vậy à
+* Very funny. | Đáp lại trò đùa, giả vờ không vui
+* In your dreams! | Mơ đi
+* You got me! | Thừa nhận bị lừa
+* Are you serious? | Hỏi nói thật không
+* Just my luck. | Than xui, đúng số mình
+? Bạn đùa là quên quà của mày | I forgot your birthday present! | Are you serious?
+? Bạn tiết lộ là đùa | I'm just kidding! | Very funny. You got me!
+? Bạn xin 100 đô | Can I have a hundred dollars? | In your dreams!
+? Trời mưa khi mày mới rửa xe | It's raining! | Just my luck. I just washed my car.
+> Kể một câu đùa hoặc trò chọc bạn bè. Đùa xong nhớ "I'm just kidding!"
+= Cuộc gọi lừa đảo | Có người gọi nói mày trúng thưởng.
+A: Congratulations! You've won a free car!
+B: Hỏi ai gọi | Who is this?
+A: I'm from Lucky Company. I just need your bank details.
+B: Không, không đưa | No, I'm not giving you that.
+A: But this offer ends today!
+B: Nghe như lừa đảo | This sounds like a scam.
+A: Sir, please! It's one hundred percent real!
+B: Không quan tâm, đừng gọi nữa | I'm not interested. Please don't call again.
+* Who is this? | Hỏi ai đang gọi
+* I'm not interested. | Không quan tâm
+* It sounds like a scam. | Nghe như lừa đảo
+* Please don't call again. | Yêu cầu đừng gọi nữa
+* I'm not giving you that. | Từ chối đưa thông tin
+* I'll think about it. | Để suy nghĩ đã
+* Leave me alone. | Gắt: để tôi yên
+? Người bán hàng ép mua | Buy it now! It's the last one! | I'll think about it, thanks.
+? Người gọi đòi mã OTP | Please read me the code. | No, I'm not giving you that.
+? Bạn nhận tin nhắn lạ | It says I won a phone! | Don't click it! It sounds like a scam.
+? Người lạ bám theo mời tour | Best tour, my friend! Very cheap! | No, thank you. I'm not interested.
+> Cảnh báo bố mẹ mày về lừa đảo: chiêu gì, đừng làm gì, nên làm gì.
+= Tâm sự với bạn thân | Alex thấy mày khác mọi ngày.
+A: You've been quiet lately. What's on your mind?
+B: Thật ra thấy hơi lạc lối | To be honest, I feel a little lost.
+A: What do you mean?
+B: Ai cũng có kế hoạch, trừ mày | Everyone seems to have a plan except me.
+A: Trust me, nobody really does.
+B: Thật à, trông mày lúc nào cũng tự tin | Really? You always seem so confident.
+A: I'm just good at hiding it.
+B: Cảm ơn, nghe vậy đỡ hơn | Thanks. That makes me feel better.
+* What's on your mind? | Hỏi bạn đang nghĩ gì
+* To be honest, I'm tired. | Nói thật lòng là mệt
+* I feel a little lost. | Thấy mất phương hướng
+* That makes me feel better. | Nghe vậy thấy đỡ hơn
+* Trust me. | Tin tao đi
+* It's hard to explain. | Khó giải thích
+* Thanks for listening. | Cảm ơn vì đã lắng nghe
+? Bạn hỏi thăm | You don't seem happy today. | To be honest, I had a bad day.
+? Bạn tâm sự xong | Thanks for listening. | Anytime. That's what friends are for.
+? Bạn hỏi cảm giác | How do you feel about it? | It's hard to explain. A little sad, I guess.
+? Bạn thiếu tự tin | I'm not good enough. | Trust me, you are.
+> Nói thật về một nỗi lo của mày và cách mày đối mặt.
+= Chỉ cách làm | Mày chỉ Alex cách đi xe máy.
+A: I've never ridden a motorbike. Is it hard?
+B: Dễ, để chỉ cho | Not at all. Let me show you.
+A: Okay. What do I do first?
+B: Đội mũ, ngồi lên | Put on the helmet and sit here.
+A: Now what?
+B: Vặn tay ga từ từ | Turn this slowly. Not too fast!
+A: Whoa! I'm moving!
+B: Tốt lắm, nhớ nhìn phía trước | You're doing great! Keep looking ahead!
+* Let me show you. | Để làm cho xem
+* Put this on. | Bảo đội hoặc mặc vào
+* Like this. | Làm mẫu: như vầy nè
+* You're doing great! | Khen đang làm tốt
+* Be careful! | Dặn cẩn thận
+* Make sure it's locked. | Nhắc nhớ khóa cho chắc
+* Now you try. | Tới lượt bạn thử
+? Bạn không biết dùng đũa | How do you use these? | Let me show you. Hold them like this.
+? Bạn hỏi dùng máy giặt | Which button do I press? | Press the green one. Then wait.
+? Bạn sợ làm sai | Am I doing it right? | Yes, you're doing great!
+? Bạn sắp ra khỏi nhà cuối cùng | I'm leaving now. | Okay. Make sure the door is locked.
+> Hướng dẫn một việc mày làm giỏi, 6 bước trở lên.
+= Cãi nhau rồi làm lành | Mày lỡ quên sinh nhật Alex.
+A: I'm not mad. I'm just disappointed.
+B: Biết, xin lỗi thật lòng | I know, and I'm really sorry.
+A: You forgot last year too.
+B: Đúng, không có lý do nào | You're right. There's no excuse.
+A: It just feels like you don't care.
+B: Có quan tâm, để bù lại | I do care. Let me make it up to you.
+A: How?
+B: Tối nay nấu món mày thích nhất | I'll cook your favorite dinner tonight.
+* I'm really sorry. | Xin lỗi thật lòng
+* It's my fault. | Nhận lỗi về mình
+* Let me make it up to you. | Muốn bù đắp
+* I didn't mean to hurt you. | Không cố ý làm tổn thương
+* I forgive you. | Tha lỗi
+* Let's not fight. | Đề nghị đừng cãi nhau
+* Are we good? | Hỏi hết giận chưa
+? Bạn xin lỗi mày | I'm sorry I yelled at you. | It's okay. I forgive you.
+? Bạn đang giận | You said something really mean. | I'm sorry. I didn't mean to hurt you.
+? Bạn hỏi làm lành | Are we good? | Yeah, we're good.
+? Bạn đổ lỗi, đúng là do mày | We missed the bus because of you! | I know. It's my fault. I'm sorry.
+> Diễn hai vai một cuộc cãi nhau nhỏ, từ giận tới làm lành.
+= Dẫn khách nước ngoài đi chơi | Bạn của Alex sang chơi, mày dẫn đi.
+A: Wow, there are so many motorbikes!
+B: Cười, bám sát mày, đi từ từ | I know! Stay close and walk slowly.
+A: What's that lady selling?
+B: Bánh mì, ngon nhất phố | Banh mi. It's the best on this street.
+A: Can we try some?
+B: Tất nhiên, hỏi ăn cay được không | Of course! Can you eat spicy food?
+A: A little. What are we doing after this?
+B: Đi chợ đêm, dặn giữ túi | We're going to the night market. Watch your bag there.
+* Stay close. | Dặn đi sát mày
+* It's the best in town. | Khen ngon nhất vùng
+* Can you eat spicy food? | Hỏi ăn cay được không
+* It's famous for its food. | Nổi tiếng về đồ ăn
+* Watch your bag. | Dặn coi chừng túi
+* Let me take your picture. | Đề nghị chụp ảnh giúp
+* What would you like to see? | Hỏi khách muốn xem gì
+? Khách hỏi phong tục | Should I take off my shoes? | Yes, please. Leave them by the door.
+? Khách hỏi giá có đắt không | Is this a fair price? | It's too high. Let me talk to her.
+? Khách mệt | My feet hurt! | Let's take a break and get some coffee.
+? Khách hỏi về thành phố | What's this city famous for? | It's famous for its street food.
+> Làm hướng dẫn viên: giới thiệu 3 nơi ở thành phố mày, vì sao nên đi.
+= Chia tay và nhìn lại | Alex sắp về nước.
+A: I can't believe I'm leaving tomorrow.
+B: Nhanh thật, sẽ nhớ mày | Time flies. I'm going to miss you!
+A: I'll miss you too. Your English is so much better now!
+B: Cảm ơn, ba tháng trước chẳng dám nói | Thanks! Three months ago, I was too scared to speak.
+A: Now you never stop talking!
+B: Cười, lỗi của mày đó | Ha! That's your fault!
+A: Promise you'll visit me?
+B: Hứa, đi đường an toàn, giữ liên lạc | I promise. Have a safe flight, and keep in touch!
+* Time flies. | Than thời gian trôi nhanh
+* I'm going to miss you. | Nói sẽ nhớ bạn
+* Have a safe flight! | Chúc người sắp bay
+* I promise. | Hứa
+* Thanks for everything. | Cảm ơn vì tất cả
+* I've learned a lot. | Đã học được nhiều
+* I'll never forget this. | Sẽ không bao giờ quên
+? Bạn cảm ơn mày | Thanks for everything! | Anytime! I'm going to miss you.
+? Bạn hỏi về 3 tháng học | How's your English going? | Much better! I've learned a lot.
+? Bạn mời sang chơi | Come and visit me! | I will, I promise!
+? Bạn hỏi điều khó nhất | What was the hardest part? | Speaking without translating in my head.
+> Nói 3 phút: ba tháng qua mày thay đổi thế nào, khó nhất là gì, tiếp theo làm gì.
+</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// ---------- dữ liệu ----------
+const L=[];
+$('#data').textContent.split('\n').forEach(r=>{r=r.trim();if(!r)return;
+ const k=r[0],v=r.slice(r[1]===':'?2:1).split('|').map(x=>x.trim());
+ if(k==='=')L.push({t:v[0],s:v[1],d:[],c:[],x:[],m:''});else{const o=L[L.length-1];
+ if(k==='A')o.d.push({w:'A',e:v[0]});else if(k==='B')o.d.push({w:'B',h:v[0],e:v[1]});
+ else if(k==='*')o.c.push({e:v[0],h:v[1],id:(L.length-1)+'-'+o.c.length});
+ else if(k==='?')o.x.push({h:v[0],q:v[1],a:v[2]});else if(k==='>')o.m=v.join(' ');}});
+const W=['Gặp người lạ','Ăn uống, mua sắm','Đi lại, du lịch','Gọi điện, khám bệnh','Kể chuyện','Rủ rê, hẹn hò bạn bè','Sự cố, nhờ giúp','Nêu ý kiến','Buôn chuyện 1','Buôn chuyện 2','Phản xạ nhanh','Nói như bạn thân'];
+const YT=['Easy English street interview introduce yourself','ordering food in English real conversation','English at the airport hotel real conversation','English phone call conversation practice','English story listening beginner','making plans with friends English conversation','English conversation solving problems complaints','Easy English street interviews opinions','English small talk podcast for learners','slow English podcast daily life','fast spoken English gonna wanna listening practice','English vlog day in my life with subtitles'];
+const TOTAL=72,review=n=>n%6===0,week=n=>Math.ceil(n/6);
+const idx=n=>(week(n)-1)*5+(n-1)%6;
+function lesson(n){
+ if(!review(n))return L[idx(n)];
+ const w=week(n),ex=w%4===0,from=ex?(w-4)*5:(w-1)*5,ls=L.slice(from,w*5),wk=L.slice((w-1)*5,w*5);
+ return{t:ex?'THI THÁNG '+w/4:'Ôn và kiểm tra tuần '+w,s:ex?'Làm lại 5 tình huống của tuần, rồi thi kiến thức cả 4 tuần.':'Diễn lại cả 5 tình huống của tuần, không nhìn chữ.',
+  d:wk.flatMap(l=>l.d),c:wk.flatMap(l=>l.c),x:wk.flatMap(l=>l.x),m:(ex?'Giới thiệu bản thân 2 phút, ghi âm, rồi nghe so với bản ghi tuần 1. Sau đó: ':'Chọn 2 đề của tuần và nói mỗi đề 2-3 phút: ')+wk.map(l=>l.m.split(/[.:]/)[0]).join(' / ')+'.',pool:ls,ex};
+}
+// ---------- lưu ----------
+const KEY='eng12';let S;
+const fresh=()=>({cur:1,done:{},steps:{},srs:{},rate:.9,va:'',vb:'',notes:{}});
+try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=fresh()}
+const LAN=location.protocol==='http:';
+if(LAN)try{const x=new XMLHttpRequest();x.open('GET','/state',false);x.send();if(x.status===200)S=Object.assign(fresh(),JSON.parse(x.responseText))}catch(e){}
+let lost=false;const push=()=>fetch('/state',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(S)}).then(r=>{lost=!r.ok},()=>{lost=true}).then(()=>{const w=$('#lost');if(w)w.hidden=!lost});
+if(LAN)setInterval(()=>{if(lost)push()},5000);
+const save=()=>{if(LAN)push();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+async function copyCode(box,msg){box.value=btoa(unescape(encodeURIComponent(JSON.stringify(S))));try{await navigator.clipboard.writeText(box.value);msg.textContent="Đã chép. Dán vào Ghi chú để giữ."}catch(e){box.focus();box.select();msg.textContent="Bấm giữ vào ô mã, chọn Chép, rồi dán vào Ghi chú."}}
+let canSave=false;try{localStorage.setItem("eng12t","1");canSave=localStorage.getItem("eng12t")==="1"}catch(e){}
+const today=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
+// ---------- giọng đọc ----------
+const syn=window.speechSynthesis;let run=0;
+const voices=()=>syn?syn.getVoices().filter(v=>/^en/i.test(v.lang)):[];
+function voice(w){const v=voices(),pick=v.find(x=>x.name===(w==='A'?S.va:S.vb));if(pick)return pick;
+ const PF=[/natural/i,/samantha/i,/\b(ava|allison|evan|zoe|nathan|joelle|noelle)\b/i,/daniel|karen|moira/i,/google|zira|david|mark|aria/i],rk=x=>{const i=PF.findIndex(p=>p.test(x.name));return(i<0?9:i)*2+(/US/i.test(x.lang)?0:1)};
+ const seen={},o=[...v].sort((a,b)=>rk(a)-rk(b)).filter(x=>!seen[x.name]&&(seen[x.name]=1));return o[w==='A'?0:1]||o[0]}
+function stop(){run++;if(syn)syn.cancel()}
+function say(t,w='A',r=S.rate){return new Promise(ok=>{if(!syn||!voices().length)return setTimeout(ok,600);
+ const u=new SpeechSynthesisUtterance(t),v=voice(w);u.voice=v;u.lang=v.lang;u.rate=r;
+ let f=0;const end=()=>{if(!f){f=1;clearTimeout(g);ok()}};const g=setTimeout(end,4000+t.length*160/r);u.onend=end;u.onerror=end;window._u=u;syn.speak(u)})}
+const once=(t,w,r)=>{stop();return say(t,w,r)};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+// ---------- đồng hồ ----------
+let T=null;
+function startTimer(name,min){T={end:Date.now()+min*6e4,name,left:null};$('#timer').style.display='flex';tick()}
+function tick(){if(!T)return;const ms=T.left!=null?T.left:T.end-Date.now(),s=Math.max(0,Math.ceil(ms/1000));
+ $('#tn').textContent=T.name;$('#tt').textContent=s?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):'Hết giờ, qua bước sau';$('#tp').textContent=T.left!=null?'Tiếp':'Dừng';$('#tp').hidden=!s;
+ if(!s&&!T.rang){T.rang=1;try{const a=new AudioContext(),o=a.createOscillator(),g=a.createGain();g.gain.value=.1;o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.5)}catch(e){}}}
+setInterval(tick,500);
+$('#tp').onclick=()=>{if(T.left!=null){T.end=Date.now()+T.left;T.left=null}else T.left=T.end-Date.now();tick()};
+// ---------- chấm chữ ----------
+const CON={"1":"one","2":"two","3":"three","4":"four","5":"five","6":"six","7":"seven","8":"eight","9":"nine","10":"ten","20":"twenty","okay":"ok","im":"i am","dont":"do not","cant":"can not","cannot":"can not","wont":"will not","isnt":"is not","didnt":"did not","doesnt":"does not","thats":"that is","ive":"i have","youre":"you are","theres":"there is","whats":"what is","lets":"let us","its":"it is","id":"i would","youve":"you have","hes":"he is","shes":"she is","theyre":"they are","were":"were"};
+const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/won't/g,'will not').replace(/can't/g,'can not').replace(/n't/g,' not').replace(/let's/g,'let us').replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/'ll\b/g,' will').replace(/'ve\b/g,' have').replace(/'d\b/g,' would').replace(/'s\b/g,' is').replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(Boolean).map(w=>CON[w]||w).join(' ').split(' ');
+function sim(a,b){a=norm(a);b=norm(b);if(!a[0])return 0;const m=Array(b.length+1).fill(0);for(const x of a){let p=0;b.forEach((y,j)=>{const t=m[j+1];m[j+1]=x===y?p+1:Math.max(m[j+1],m[j]);p=t})}return m[b.length]/Math.max(a.length,b.length)}
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+// ---------- nói thử bằng mic bàn phím ----------
+const mic=`<form id="mf" style="margin-top:16px"><label><b>Nói thử, máy nghe ra gì</b><span class="mute"> (điện thoại: bấm vào ô, bấm mic trên bàn phím tiếng Anh rồi nói)</span><input type="text" id="mi" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button>So với câu mẫu</button><div id="mo" aria-live="polite"></div></form>`;
+function wireMic(list){const f=$('#mf');if(!f)return;f.onsubmit=ev=>{ev.preventDefault();const v=$('#mi').value.trim();if(!v)return;
+ const best=list.map(t=>[sim(v,t),t]).sort((a,b)=>b[0]-a[0])[0],heard=norm(v),lost=best[1].split(' ').filter(w=>!norm(w).every(x=>heard.includes(x)));
+ $('#mo').innerHTML=`<p class="${best[0]>=.7?'good':'bad'}"><b>Khớp ${Math.round(best[0]*100)}%</b> với: ${esc(best[1])}</p>${lost.length?`<p>Máy chưa nghe ra: <b>${esc(lost.join(', '))}</b>. Nghe mẫu rồi nói lại mấy từ này.</p>`:''}`;$('#mi').value=''}}
+// ---------- các bước ----------
+const STEPS=[['srs','Ôn cụm cũ',20,'19:00'],['play','Vào tình huống',40,'19:20'],['chunk','Lấy cụm câu',30,'20:00'],['rest','Nghỉ',10,'20:30'],['shadow','Nghe và nhại theo',50,'20:40'],['twist','Biến cố và nói tự do',40,'21:30'],['real','Nghe tiếng Anh thật',30,'22:10'],['test','Kiểm tra, chốt lỗi',20,'22:40']];
+function view(h){stop();app.innerHTML=h;scrollTo(0,0)}
+const on=(s,f)=>app.querySelectorAll(s).forEach(e=>e.onclick=()=>f(e));
+function home(){
+ const n=Math.min(S.cur,TOTAL),l=lesson(n),sc=Object.values(S.done);
+ const fin=S.cur>TOTAL;
+ view(`<h1>12 tuần nói tiếng Anh</h1><p class="mute">Đã qua ${sc.length}/${TOTAL} buổi${sc.length?' · điểm trung bình '+Math.round(sc.reduce((a,b)=>a+b,0)/sc.length)+'%':''} · tốc độ đọc ${S.rate.toFixed(2)}x</p>
+ <div class="card">${fin?'<h2>Mày đã học xong cả 12 tuần</h2><p>Mở lại buổi nào cũng được, và giữ ôn cụm mỗi ngày.</p>':`<p class="mute">Tuần ${week(n)}, buổi ${(n-1)%6+1}</p><div class="big" style="margin-top:0">${esc(l.t)}</div><p>${esc(l.s)}</p><button class="p" data-n="${n}">Học buổi này</button>`}</div>
+ ${voices().length?'':'<div class="card bad" id="nov">Chưa thấy giọng đọc tiếng Anh. Mở file bằng Microsoft Edge. Nếu vẫn không có: Windows Settings, Time & language, Speech, Add voices, chọn English (United States). Điện thoại Android: cài đặt "Chuyển văn bản thành giọng nói", tải giọng English.</div>'}
+ ${canSave?'':'<div class="card bad">Trình duyệt này không lưu được tiến độ . Cuối buổi bấm "Chép mã tiến độ", hôm sau dán mã ở phần Cài đặt.</div>'}<h2>Lộ trình</h2>${W.map((w,i)=>`<div class="week"><div><b>Tuần ${i+1}.</b> ${w}${(i+1)%4?'':' · <b>thi tháng</b>'}</div><div class="days">${[1,2,3,4,5,6].map(d=>{const k=i*6+d,s=S.done[k];return`<button data-n="${k}" class="${k===S.cur?'cur':s!=null?'ok':''}" title="${esc(lesson(k).t)}">${s!=null?s+'%':d===6?'KT':d}</button>`}).join('')}</div></div>`).join('')}
+ <h2>Luật học</h2><div class="card"><p><b>Nói to, trong khoảng 3 giây.</b> Câu ngắn và sai vẫn hơn im lặng để dịch.</p><p><b>Bí thì nói đơn giản hơn</b>, hoặc "Hmm, let me think."</p><p><b>Dưới 50%:</b> học lại buổi đó, chương trình đọc chậm hơn. <b>50-70%:</b> qua buổi. <b>Trên 70%:</b> qua buổi, chương trình đọc nhanh hơn.</p><p><b>Mỗi tuần 6 buổi, nghỉ 1 ngày.</b> Lỡ một hôm thì học tiếp buổi đang dở, đừng nhảy cóc.</p><p><b>Từ tuần 5</b>, thử nói với người thật 2 buổi mỗi tuần, thay cho bước "Nghe tiếng Anh thật".</p></div>
+ <h2>Cài đặt</h2><div class="card"><label>Giọng Alex<select id="va"></select></label><label>Giọng của mày<select id="vb"></select></label><button id="vt">Nghe thử</button><p class="mute">Tiến độ lưu trong trình duyệt này. Cuối mỗi buổi nên chép mã tiến độ và dán vào Ghi chú. Mất tiến độ hoặc đổi máy thì dán mã vào đây.</p><button id="ex">Chép mã tiến độ</button><textarea id="cv" rows="3" aria-label="Mã tiến độ" placeholder="Dán mã tiến độ vào đây"></textarea><button id="im">Khôi phục từ mã</button><p id="cm" aria-live="polite"></p></div>`);
+ on('[data-n]',e=>day(+e.dataset.n));
+ for(const k of['va','vb']){const s=$('#'+k);s.innerHTML='<option value="">Tự chọn</option>'+voices().map(v=>`<option ${v.name===S[k]?'selected':''}>${esc(v.name)}</option>`).join('');s.onchange=()=>{S[k]=s.value;save()}}
+ $('#vt').onclick=async()=>{stop();const r=run;await say("Hi! I'm Alex.",'A');if(r===run)say('Nice to meet you!','B')};
+ $('#ex').onclick=()=>copyCode($('#cv'),$('#cm'));
+ $('#im').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('#cv').value.replace(/\s/g,'')))));if(!o||!Number.isInteger(o.cur)||!o.done||!o.srs)throw 0;S=Object.assign(fresh(),o);save();home()}catch(_){$('#cm').textContent='Mã không đúng hoặc bị thiếu. Chép lại toàn bộ mã rồi dán lần nữa.'}};
+}
+if(syn)syn.onvoiceschanged=()=>{if(voices().length&&$('#va')&&$('#nov')&&!$('#cv').value)home()};
+function day(n){const l=lesson(n),st=S.steps[n]||{};
+ view(`<button id="b">← Lộ trình</button><p class="mute">Tuần ${week(n)}, buổi ${(n-1)%6+1}</p><h1>${esc(l.t)}</h1><p>${esc(l.s)}</p>
+ ${STEPS.map((s,i)=>`<button class="step ${st[s[0]]?'done':''}" data-s="${i}"><span class="mute">${s[3]}</span><b>${s[1]}</b><span class="mute">${st[s[0]]?'Xong':s[2]+' phút'}</span></button>`).join('')}
+ <p class="mute">Giờ ghi sẵn theo lịch 19:00-23:00. Bấm vào bước nào thì đồng hồ bước đó chạy.</p>`);
+ $('#b').onclick=home;on('[data-s]',e=>step(n,+e.dataset.s))}
+function step(n,i){const s=STEPS[i];startTimer(s[1],s[2]);F[s[0]](n,lesson(n),()=>{(S.steps[n]=S.steps[n]||{})[s[0]]=1;save();i<STEPS.length-1?step(n,i+1):day(n)})}
+const head=(n,t,p)=>`<button id="b">← Buổi học</button><h1>${t}</h1><p>${p}</p>`;
+const foot=`<p style="margin-top:24px"><button class="p" id="nx">Xong bước này</button></p>`;
+function wire(n,done){$('#b').onclick=()=>{stop();day(n)};const x=$('#nx');if(x)x.onclick=()=>{stop();done()}}
+async function count(sec){const b=$('#cd');if(!b)return;b.style.transition='none';b.style.width='100%';b.offsetWidth;b.style.transition=`width ${sec}s linear`;b.style.width='0'}
+const F={
+srs(n,l,done){
+ const due=Object.entries(S.srs).filter(([,v])=>v.due<=today()).sort((a,b)=>a[1].due-b[1].due).slice(0,50).map(([id])=>{const[a,b]=id.split('-');return L[a].c[b]});
+ let i=0;const show=()=>{const c=due[i];
+  view(head(n,'Ôn cụm cũ',c?'Thấy tình huống là bật câu ra thành tiếng, đừng dịch từng chữ.':'')+(c?`<div class="card"><p class="mute">${i+1}/${due.length}</p><div class="big">${esc(c.h)}</div><div class="bar"><i id="cd"></i></div><button class="p" id="r">Xem câu</button><div id="o"></div></div>`:`<div class="card"><p>${due.length?'Hết cụm cần ôn hôm nay.':'Hôm nay chưa có cụm nào cần ôn.'} Còn giờ thì mở ghi chú lỗi bên dưới, nói to lại từng câu đúng, rồi qua bước sau.</p><div style="white-space:pre-wrap">${esc(Object.entries(S.notes).slice(-6).map(([k,v])=>'Buổi '+k+': '+v).join('\n')||'Chưa có ghi chú.')}</div></div>`)+foot);wire(n,done);if(!c)return;count(3);
+  $('#r').onclick=()=>{once(c.e,'B');$('#r').remove();$('#o').innerHTML=`<div class="big good">${esc(c.e)}</div><button data-g="2">Bật ra ngay</button><button data-g="1">Chậm hoặc sai chút</button><button data-g="0">Quên</button>`;
+   on('[data-g]',e=>{grade(c.id,+e.dataset.g);i++;show()})}};show()},
+play(n,l,done){let i=0;const turns=[];l.d.forEach((x,j)=>{if(x.w==='B')turns.push(j)});
+ const show=()=>{if(i>=turns.length){view(head(n,'Vào tình huống','Hết đoạn. Diễn lại từ đầu, lần này ghi âm bằng điện thoại. Làm tới khi trả lời được mà không phải dừng lại nghĩ.')+`<div class="card"><button class="p" id="ag">Diễn lại từ đầu</button><p class="mute">Sau 2-3 lượt, nghe lại bản ghi: chỗ nào im lâu là chỗ mày đang dịch.</p></div>`+foot);wire(n,done);$('#ag').onclick=()=>{i=0;show()};return}
+  const j=turns[i],b=l.d[j],a=j&&l.d[j-1].w==='A'?l.d[j-1]:null;
+  view(head(n,'Vào tình huống',esc(l.s)+' Nghe Alex nói rồi trả lời to bằng vốn mày có. Sai cũng nói.')+`<div class="card"><p class="mute">Lượt ${i+1}/${turns.length}</p>${a?`<button id="h">Nghe lại</button><button id="t">Hiện chữ</button><div class="big" id="at" hidden>${esc(a.e)}</div>`:'<p>Mày mở lời trước.</p>'}<p>Ý cần nói: <b>${esc(b.h)}</b></p><div class="bar"><i id="cd"></i></div><button class="p" id="r">Tao nói rồi, xem câu mẫu</button><div id="o"></div></div>`+foot);wire(n,done);
+  const go=async()=>{stop();const r=run;if(a)await say(a.e,'A');if(r===run)count(3)};go();
+  if(a){$('#h').onclick=go;$('#t').onclick=()=>$('#at').hidden=false}
+  $('#r').onclick=()=>{once(b.e,'B');$('#r').remove();$('#o').innerHTML=`<div class="big good">${esc(b.e)}</div><p class="mute">Nói lại câu này 3 lần, lần cuối không nhìn.</p><button id="h2">Nghe câu mẫu</button><button class="p" id="k">Lượt tiếp</button>${mic}`;wireMic([b.e]);$('#h2').onclick=()=>once(b.e,'B');$('#k').onclick=()=>{i++;show()}}};show()},
+chunk(n,l,done){l.c.forEach(c=>{if(!S.srs[c.id])S.srs[c.id]={b:0,due:today()+1}});save();
+ view(head(n,'Lấy cụm câu','Học nguyên cụm gắn với tình huống. Mỗi cụm: nghe, nói 5 lần, che chữ nói lại, rồi tự chế 1 câu về đời mày.')+`<div class="card" id="bx"><button id="hd">Che hoặc hiện câu</button>${l.c.map((c,i)=>`<div class="line"><button data-i="${i}" aria-label="Nghe">▶</button><span><span class="mute">${esc(c.h)}</span><br><b class="txt">${esc(c.e)}</b></span></div>`).join('')}</div><div class="card">${mic}</div>`+foot);wire(n,done);wireMic(l.c.map(c=>c.e));
+ $('#hd').onclick=()=>$('#bx').classList.toggle('hide');on('[data-i]',e=>once(l.c[e.dataset.i].e,'B'))},
+rest(n,l,done){view(head(n,'Nghỉ 10 phút','Đứng dậy, uống nước, nhìn xa.')+foot);wire(n,done)},
+shadow(n,l,done){
+ view(head(n,'Nghe và nhại theo','Nhại cả nhịp và chỗ lên xuống giọng, không chỉ từng chữ. Làm theo thứ tự từ 1 tới 5.')+`<div class="card"><button data-m="slow">1. Chậm, có nghỉ để nhại</button><button data-m="norm">2. Thường, có nghỉ</button><button data-m="over">3. Đọc đè, không nghỉ</button><button data-m="role">4. Alex nói, mày đáp</button><button data-m="read">5. Đọc theo cụm, không dịch</button><button data-m="stop">Dừng</button><button id="hd">Che hoặc hiện chữ</button><div class="big" id="now" aria-live="polite"></div></div><div class="card" id="bx">${l.d.map((x,i)=>`<div class="line"><button data-i="${i}" aria-label="Nghe">▶</button><span class="txt ${x.w==='B'?'me':''}">${x.w==='B'?'Mày: ':'Alex: '}${esc(x.e)}</span></div>`).join('')}</div><div class="card">${mic}</div>`+foot);wire(n,done);wireMic(l.d.map(x=>x.e));
+ $('#hd').onclick=()=>$('#bx').classList.toggle('hide');on('[data-i]',e=>{const x=l.d[e.dataset.i];once(x.e,x.w)});
+ on('[data-m]',async e=>{stop();const r=run,m=e.dataset.m,now=$('#now');now.textContent='';if(m==='stop')return;
+  for(const x of l.d){if(r!==run)return;const len=x.e.split(' ').length;
+   if(m==='read'){const w=x.e.split(' ');for(let i=0;i<w.length;i+=3){if(r!==run)return;now.textContent=w.slice(i,i+3).join(' ');await wait(950)}await wait(500);continue}
+   if(m==='role'&&x.w==='B'){now.textContent='Tới mày: '+x.h;await wait(2500+len*400);continue}
+   now.textContent=m==='role'?'Alex đang nói...':'';await say(x.e,x.w,m==='slow'?.7:S.rate);if(r!==run)return;await wait(m==='over'?250:m==='role'?100:1200+len*380)}
+  if(r===run)now.textContent=m==='read'?'Xong. Nói to bằng tiếng Anh: đoạn vừa rồi kể chuyện gì?':'Hết. Làm lại lần nữa.'})},
+twist(n,l,done){const xs=review(n)?l.x.filter((_,i)=>i%4<2):l.x.slice(0,2);let i=0;
+ const show=()=>{const x=xs[i];if(!x){view(head(n,'Nói tự do','Bật ghi âm điện thoại và nói, không viết nháp.')+`<div class="card"><div class="big">${esc(l.m)}</div><p><b>Lượt 1:</b> nói 3 phút. <b>Lượt 2:</b> cùng ý, nói lại trong 2 phút. <b>Lượt 3:</b> trong 1 phút rưỡi.</p><p>Nghe lại bản ghi và viết ra 3 chỗ mày bị khựng. Tìm cách nói đơn giản hơn cho từng chỗ.</p><p>Dùng ít nhất 3 cụm hôm nay: ${shuf(l.c).slice(0,5).map(c=>esc(c.e)).join(' · ')}</p></div>`+foot);wire(n,done);return}
+  ask(n,x,`Biến cố ${i+1}/${xs.length}`,done,()=>{i++;show()})};show()},
+real(n,l,done){const q=YT[week(n)-1];view(head(n,'Nghe tiếng Anh thật','Chọn một video 3-6 phút mày thấy thích, nghe đúng video đó cả buổi.')+`<div class="card"><p><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener" style="color:var(--ac)">Tìm trên YouTube: ${esc(q)}</a></p><p><b>Lần 1:</b> không phụ đề, chỉ đoán ai, ở đâu, chuyện gì.</p><p><b>Lần 2:</b> bật phụ đề tiếng Anh, ghi 5 cụm mày nghe hụt.</p><p><b>Lần 3:</b> dừng từng câu và nhại theo 1 phút của video.</p><p><b>Cuối cùng:</b> kể lại video bằng 5 câu tiếng Anh ngắn, nói to.</p><p class="mute">Không bật phụ đề tiếng Việt. Hiểu khoảng một nửa là bình thường.</p></div>`+foot);wire(n,done)},
+test(n,l,done){const pool=l.pool||[l],k=l.ex?[8,8,8,6]:review(n)?[6,6,6,4]:[5,5,5,2];
+ const cs=shuf(pool.flatMap(p=>p.c)),ds=shuf(pool.flatMap(p=>p.d)).filter(x=>{const z=x.e.split(' ').length;return z>=3&&z<=11}),xs=shuf(pool.flatMap(p=>p.x.slice(2)));
+ const Q=[...cs.slice(0,k[0]).map(c=>({k:'L',c})),...ds.slice(0,k[1]).map(d=>({k:'D',d})),...(cs.length>=k[0]+k[2]?cs.slice(k[0],k[0]+k[2]):shuf(cs).slice(0,k[2])).map(c=>({k:'P',c})),...xs.slice(0,k[3]).map(x=>({k:'T',x}))];
+ let i=0,pts=0;const miss=[];
+ const next=(p,good,why)=>{pts+=p;if(p<.7&&good)miss.push(good+(why?' ('+why+')':''));i++;show()};
+ const show=()=>{const q=Q[i];if(!q)return end();const h=head(n,'Kiểm tra',`Câu ${i+1}/${Q.length}. Không tra từ điển, không mở lại bài.`);
+  if(q.k==='L'){const op=shuf([q.c,...shuf(cs.filter(c=>c.h!==q.c.h)).slice(0,3)]);view(h+`<div class="card"><p>Nghe và chọn: câu này dùng khi nào?</p><button id="h">▶ Nghe</button>${op.map((o,j)=>`<button class="opt" data-o="${j}">${esc(o.h)}</button>`).join('')}<div id="o"></div></div>`);once(q.c.e,'A');$('#h').onclick=()=>once(q.c.e,'A');
+   on('[data-o]',e=>{const ok=op[e.dataset.o]===q.c;app.querySelectorAll('[data-o]').forEach(b=>b.disabled=true);if(!ok)grade(q.c.id,0);res(ok?1:0,q.c.e,q.c.h)})}
+  else if(q.k==='T'){return ask(n,q.x,`Câu ${i+1}/${Q.length}: tình huống mới`,null,p=>next(p,q.x.a,q.x.h),true)}
+  else{const good=q.k==='D'?q.d.e:q.c.e;let left=3;view(h+`<div class="card"><p>${q.k==='D'?'Nghe và gõ lại cả câu. Được nghe 3 lần.':'Nói to câu mày dùng trong tình huống này, rồi gõ lại:'}</p>${q.k==='D'?'<button id="h">▶ Nghe (còn 3)</button>':`<div class="big">${esc(q.c.h)}</div><p class="mute">Bắt đầu bằng: ${esc(good.split(' ')[0])}${good.split(' ').length>1?' ... ('+good.split(' ').length+' từ)':''}</p>`}<form id="f"><input type="text" id="in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Câu trả lời"><button class="p">Chấm</button></form><div id="o"></div></div>`);
+   if(q.k==='D')$('#h').onclick=()=>{if(left){left--;once(good,q.d.w);$('#h').textContent=`▶ Nghe (còn ${left})`;$('#h').disabled=!left}};$('#in').focus();
+   $('#f').onsubmit=ev=>{ev.preventDefault();const s=sim($('#in').value,good),p=s>=.85?1:s;$('#f button').remove();$('#in').disabled=true;if(q.k==='P'&&p<.7)grade(q.c.id,0);if(q.k==='P')once(good,'B');res(p,good,q.k==='P'?q.c.h:'')}}
+  wire(n,done)};
+ const res=(p,good,why)=>{$('#o').innerHTML=`<p class="${p>=.7?'good':'bad'}"><b>${p>=.99?'Đúng':p>0?'Được '+Math.round(p*100)+'%':'Chưa đúng'}</b></p><div class="big">${esc(good)}</div><button class="p" id="k">Câu tiếp</button>`;$('#k').onclick=()=>next(p,good,why);$('#k').focus()};
+ const end=()=>{const s=Math.round(pts/Q.length*100),old=S.done[n],pass=s>=50;
+  if(pass){S.done[n]=Math.max(s,old||0);if(n===S.cur)S.cur++}
+  S.rate=Math.round(Math.min(1.2,Math.max(.7,S.rate+(s>70?.05:s<50?-.05:0)))*100)/100;save();
+  view(head(n,`${s}%`,s>70?'Qua buổi. Từ giờ chương trình đọc nhanh hơn một chút.':pass?'Qua buổi. Đúng vùng khó vừa sức.':'Chưa qua. Mai học lại buổi này: chương trình đọc chậm hơn, và ở bước nhại theo hãy che chữ từ đầu.')+`<div class="card"><b>Câu cần nói lại 5 lần</b>${miss.length?miss.map(m=>`<div class="line"><span>${esc(m)}</span></div>`).join(''):'<p>Không có câu nào.</p>'}</div><div class="card"><label><b>Lỗi hôm nay của tao</b><textarea id="nt" rows="4" placeholder="Ví dụ: hay quên thì quá khứ, nói There's a... chưa quen">${esc(S.notes[n]||'')}</textarea></label></div><div class="card"><button id="ex">Chép mã tiến độ</button><textarea id="cv" rows="2" readonly aria-label="Mã tiến độ"></textarea><p id="cm" aria-live="polite"></p></div>`+foot.replace('Xong bước này','Kết thúc buổi học'));
+  $('#b').onclick=()=>{keep();day(n)};const keep=()=>{const v=$('#nt').value.trim();if(v)S.notes[n]=v;else delete S.notes[n];save()};$('#nt').oninput=keep;$('#ex').onclick=()=>{keep();copyCode($('#cv'),$('#cm'))};
+  $('#nx').onclick=()=>{keep();(S.steps[n]=S.steps[n]||{}).test=1;if(!pass)S.steps[n]={};save();T=null;$('#timer').style.display='none';home()}};
+ show()}};
+function grade(id,g){const v=S.srs[id]||{b:0,due:0};v.b=g===2?Math.min(v.b+1,6):g===1?v.b:0;v.due=today()+[1,2,4,8,16,30,45][v.b];S.srs[id]=v;save()}
+function ask(n,x,title,done,cb,isTest){
+ view(head(n,esc(title),'Nghe, trả lời to ngay, rồi gõ đúng câu mày vừa nói.')+`<div class="card"><div class="big">${esc(x.h)}</div><button id="h">▶ Nghe</button><div class="bar"><i id="cd"></i></div><input type="text" id="in" autocomplete="off" spellcheck="false" aria-label="Câu mày vừa nói"><button class="p" id="r">Xem câu mẫu</button><div id="o"></div></div>`+(isTest?'':foot));wire(n,done);
+ const go=async()=>{stop();const r=run;await say(x.q,'A');if(r===run)count(3)};go();$('#h').onclick=go;
+ $('#r').onclick=()=>{once(x.a,'B');$('#r').remove();$('#in').disabled=true;$('#o').innerHTML=`<p class="mute">Alex: ${esc(x.q)}</p><div class="big good">${esc(x.a)}</div><p class="mute">Khác câu mẫu vẫn được, miễn đúng ý. Tự chấm thật lòng:</p><label><input type="checkbox"> Tao nói ra trong khoảng 3 giây</label><label><input type="checkbox"> Đúng ý tình huống</label><label><input type="checkbox"> Câu ngắn, người nghe hiểu được</label><button class="p" id="k">Tiếp</button>`;$('#k').onclick=()=>cb($('#in').value.trim()?app.querySelectorAll('#o input:checked').length/3:0)}}
+home();
+</script></body></html>
