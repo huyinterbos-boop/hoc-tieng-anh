@@ -1319,7 +1319,32 @@ const LAN=location.protocol==='http:';
 if(LAN)try{const x=new XMLHttpRequest();x.open('GET','/state',false);x.send();if(x.status===200)S=Object.assign(fresh(),JSON.parse(x.responseText))}catch(e){}
 let lost=false;const push=()=>fetch('/state',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(S)}).then(r=>{lost=!r.ok},()=>{lost=true}).then(()=>{const w=$('#lost');if(w)w.hidden=!lost});
 if(LAN)setInterval(()=>{if(lost)push()},5000);
-const save=()=>{if(LAN)push();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{S.ts=Date.now();if(LAN)push();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};ghQueue()};
+// ---------- tự lưu lên GitHub (kho riêng tư) ----------
+const GH_URL='https://api.github.com/repos/huyinterbos-boop/hoc-tieng-anh-tien-do/contents/tien-do.json',GH_KEY='eng12gh';
+const ghTk=()=>{try{return localStorage.getItem(GH_KEY)||''}catch(e){return''}};
+let ghSha=null,ghT=0,ghBusy=false,ghDirty=false,ghMsg='';
+const b64e=x=>btoa(unescape(encodeURIComponent(x))),b64d=x=>decodeURIComponent(escape(atob(x.replace(/\s/g,''))));
+const hm=()=>new Date().toTimeString().slice(0,5);
+function ghShow(t,bad){ghMsg=t;ghBad=!!bad;const e=$('#ghs');if(e){e.textContent=t;e.className=bad?'bad':'mute'}}let ghBad=false;
+const ghApi=(m,body,keep)=>fetch(GH_URL,{method:m,cache:'no-store',keepalive:!!keep,headers:{Authorization:'Bearer '+ghTk(),Accept:'application/vnd.github+json'},body:body?JSON.stringify(body):undefined});
+const ghErr=st=>st===401?'Mã GitHub sai hoặc đã hết hạn. Vào Cài đặt dán mã mới.':st===403||st===404?'Mã GitHub không có quyền ghi vào kho tiến độ.':'Chưa lưu được lên GitHub (mạng?). Tự thử lại sau 30 giây.';
+async function ghGet(){const r=await ghApi('GET');if(r.status===404)return null;if(!r.ok)throw r.status;const j=await r.json();ghSha=j.sha;return JSON.parse(b64d(j.content))}
+function ghQueue(){if(!ghTk())return;ghDirty=true;clearTimeout(ghT);ghT=setTimeout(ghPush,2000)}
+async function ghPush(keep){if(!ghTk()||!ghDirty)return;if(ghBusy){ghQueue();return}ghBusy=true;ghDirty=false;clearTimeout(ghT);
+ const put=()=>ghApi('PUT',{message:'Tien do '+new Date().toISOString().slice(0,16),content:b64e(JSON.stringify(S)),...(ghSha?{sha:ghSha}:{})},keep);
+ try{let r=await put();if(r.status===409||r.status===422){try{await ghGet()}catch(e){}r=await put()}
+  if(!r.ok)throw r.status;ghSha=(await r.json()).content.sha;ghShow('Đã lưu lên GitHub lúc '+hm()+'.')}
+ catch(st){ghDirty=true;ghShow(ghErr(st),1);if(st!==401&&st!==403&&st!==404){clearTimeout(ghT);ghT=setTimeout(ghPush,30000)}}
+ finally{ghBusy=false}}
+async function ghPull(force){if(!ghTk()){ghShow('Chưa nối GitHub: tiến độ chỉ nằm trên máy này. Vào Cài đặt để nối.',1);return}
+ ghShow('Đang kiểm tra tiến độ trên GitHub...');
+ try{const o=await ghGet();
+  if(o&&(force||(o.ts||0)>(S.ts||0))){S=Object.assign(fresh(),o);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};ghShow('Đã lấy tiến độ từ GitHub lúc '+hm()+'.');if($('#va'))home()}
+  else if(!o||(o.ts||0)<(S.ts||0)){ghDirty=true;await ghPush()}
+  else ghShow('Tiến độ trên máy và trên GitHub giống nhau.')}
+ catch(st){ghShow(ghErr(st),1);if(st!==401&&st!==403&&st!==404)setTimeout(ghPull,30000)}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&ghDirty)ghPush(true)});
 async function copyCode(box,msg){box.value=btoa(unescape(encodeURIComponent(JSON.stringify(S))));try{await navigator.clipboard.writeText(box.value);msg.textContent="Đã chép. Dán vào Ghi chú để giữ."}catch(e){box.focus();box.select();msg.textContent="Bấm giữ vào ô mã, chọn Chép, rồi dán vào Ghi chú."}}
 let canSave=false;try{localStorage.setItem("eng12t","1");canSave=localStorage.getItem("eng12t")==="1"}catch(e){}
 const today=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
@@ -1365,16 +1390,19 @@ const on=(s,f)=>app.querySelectorAll(s).forEach(e=>e.onclick=()=>f(e));
 function home(){
  const n=Math.min(S.cur,TOTAL),l=lesson(n),sc=Object.values(S.done);
  const fin=S.cur>TOTAL;
- view(`<h1>12 tuần nói tiếng Anh</h1><p class="mute">Đã qua ${sc.length}/${TOTAL} buổi${sc.length?' · điểm trung bình '+Math.round(sc.reduce((a,b)=>a+b,0)/sc.length)+'%':''} · tốc độ đọc ${S.rate.toFixed(2)}x</p>
+ view(`<h1>12 tuần nói tiếng Anh</h1><p class="mute">Đã qua ${sc.length}/${TOTAL} buổi${sc.length?' · điểm trung bình '+Math.round(sc.reduce((a,b)=>a+b,0)/sc.length)+'%':''} · tốc độ đọc ${S.rate.toFixed(2)}x</p><p id="ghs" class="${ghBad?'bad':'mute'}" aria-live="polite">${esc(ghMsg)}</p>
  <div class="card">${fin?'<h2>Mày đã học xong cả 12 tuần</h2><p>Mở lại buổi nào cũng được, và giữ ôn cụm mỗi ngày.</p>':`<p class="mute">Tuần ${week(n)}, buổi ${(n-1)%6+1}</p><div class="big" style="margin-top:0">${esc(l.t)}</div><p>${esc(l.s)}</p><button class="p" data-n="${n}">Học buổi này</button>`}</div>
  ${voices().length?'':'<div class="card bad" id="nov">Chưa thấy giọng đọc tiếng Anh. Mở file bằng Microsoft Edge. Nếu vẫn không có: Windows Settings, Time & language, Speech, Add voices, chọn English (United States). Điện thoại Android: cài đặt "Chuyển văn bản thành giọng nói", tải giọng English.</div>'}
  ${canSave?'':'<div class="card bad">Trình duyệt này không lưu được tiến độ . Cuối buổi bấm "Chép mã tiến độ", hôm sau dán mã ở phần Cài đặt.</div>'}<h2>Lộ trình</h2>${W.map((w,i)=>`<div class="week"><div><b>Tuần ${i+1}.</b> ${w}${(i+1)%4?'':' · <b>thi tháng</b>'}</div><div class="days">${[1,2,3,4,5,6].map(d=>{const k=i*6+d,s=S.done[k];return`<button data-n="${k}" class="${k===S.cur?'cur':s!=null?'ok':''}" title="${esc(lesson(k).t)}">${s!=null?s+'%':d===6?'KT':d}</button>`}).join('')}</div></div>`).join('')}
  <h2>Luật học</h2><div class="card"><p><b>Nói to, trong khoảng 3 giây.</b> Câu ngắn và sai vẫn hơn im lặng để dịch.</p><p><b>Bí thì nói đơn giản hơn</b>, hoặc "Hmm, let me think."</p><p><b>Dưới 50%:</b> học lại buổi đó, chương trình đọc chậm hơn. <b>50-70%:</b> qua buổi. <b>Trên 70%:</b> qua buổi, chương trình đọc nhanh hơn.</p><p><b>Mỗi tuần 6 buổi, nghỉ 1 ngày.</b> Lỡ một hôm thì học tiếp buổi đang dở, đừng nhảy cóc.</p><p><b>Từ tuần 5</b>, thử nói với người thật 2 buổi mỗi tuần, thay cho bước "Nghe tiếng Anh thật".</p></div>
- <h2>Cài đặt</h2><div class="card"><label>Giọng Alex<select id="va"></select></label><label>Giọng của mày<select id="vb"></select></label><button id="vt">Nghe thử</button><p class="mute">Tiến độ lưu trong trình duyệt này. Cuối mỗi buổi nên chép mã tiến độ và dán vào Ghi chú. Mất tiến độ hoặc đổi máy thì dán mã vào đây.</p><button id="ex">Chép mã tiến độ</button><textarea id="cv" rows="3" aria-label="Mã tiến độ" placeholder="Dán mã tiến độ vào đây"></textarea><button id="im">Khôi phục từ mã</button><p id="cm" aria-live="polite"></p></div>`);
+ <h2>Cài đặt</h2><div class="card"><label>Giọng Alex<select id="va"></select></label><label>Giọng của mày<select id="vb"></select></label><button id="vt">Nghe thử</button><p><b>Tự lưu lên GitHub</b></p><p class="mute">${ghTk()?'Đã nối GitHub. Mỗi lần mày học xong một bước, tiến độ tự lưu lên GitHub. Chỉ dán mã mới khi được báo mã sai hoặc hết hạn.':'Dán mã GitHub (bắt đầu bằng github_pat_) vào đây một lần. Sau đó tiến độ tự lưu, không cần chép mã tiến độ nữa.'}</p><input type="password" id="ght" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Mã GitHub" placeholder="github_pat_..."><button id="ghb">Lưu mã GitHub</button>
+ <p class="mute">Cách cũ, dùng khi không có mạng: chép mã tiến độ và dán vào Ghi chú. Mất tiến độ hoặc đổi máy thì dán mã vào đây.</p><button id="ex">Chép mã tiến độ</button><textarea id="cv" rows="3" aria-label="Mã tiến độ" placeholder="Dán mã tiến độ vào đây"></textarea><button id="im">Khôi phục từ mã</button><p id="cm" aria-live="polite"></p></div>`);
  on('[data-n]',e=>day(+e.dataset.n));
  for(const k of['va','vb']){const s=$('#'+k);s.innerHTML='<option value="">Tự chọn</option>'+voices().map(v=>`<option ${v.name===S[k]?'selected':''}>${esc(v.name)}</option>`).join('');s.onchange=()=>{S[k]=s.value;save()}}
  $('#vt').onclick=async()=>{stop();const r=run;await say("Hi! I'm Alex.",'A');if(r===run)say('Nice to meet you!','B')};
  $('#ex').onclick=()=>copyCode($('#cv'),$('#cm'));
+ $('#ghb').onclick=()=>{const v=$('#ght').value.trim();if(!/^(github_pat_|ghp_)\w{20,}$/.test(v)){ghShow('Mã không đúng dạng. Mã phải bắt đầu bằng github_pat_ và chép đủ cả dòng.',1);scrollTo(0,0);return}
+  try{localStorage.setItem(GH_KEY,v)}catch(e){};ghSha=null;home();ghPull(true)};
  $('#im').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('#cv').value.replace(/\s/g,'')))));if(!o||!Number.isInteger(o.cur)||!o.done||!o.srs)throw 0;S=Object.assign(fresh(),o);save();home()}catch(_){$('#cm').textContent='Mã không đúng hoặc bị thiếu. Chép lại toàn bộ mã rồi dán lần nữa.'}};
 }
 if(syn)syn.onvoiceschanged=()=>{if(voices().length&&$('#va')&&$('#nov')&&!$('#cv').value)home()};
@@ -1447,5 +1475,5 @@ function ask(n,x,title,done,cb,isTest){
  view(head(n,esc(title),'Nghe, trả lời to ngay, rồi gõ đúng câu mày vừa nói.')+`<div class="card"><div class="big">${esc(x.h)}</div><button id="h">▶ Nghe</button><div class="bar"><i id="cd"></i></div><input type="text" id="in" autocomplete="off" spellcheck="false" aria-label="Câu mày vừa nói"><button class="p" id="r">Xem câu mẫu</button><div id="o"></div></div>`+(isTest?'':foot));wire(n,done);
  const go=async()=>{stop();const r=run;await say(x.q,'A');if(r===run)count(3)};go();$('#h').onclick=go;
  $('#r').onclick=()=>{once(x.a,'B');$('#r').remove();$('#in').disabled=true;$('#o').innerHTML=`<p class="mute">Alex: ${esc(x.q)}</p><div class="big good">${esc(x.a)}</div><p class="mute">Khác câu mẫu vẫn được, miễn đúng ý. Tự chấm thật lòng:</p><label><input type="checkbox"> Tao nói ra trong khoảng 3 giây</label><label><input type="checkbox"> Đúng ý tình huống</label><label><input type="checkbox"> Câu ngắn, người nghe hiểu được</label><button class="p" id="k">Tiếp</button>`;$('#k').onclick=()=>cb($('#in').value.trim()?app.querySelectorAll('#o input:checked').length/3:0)}}
-home();
+home();ghPull();
 </script></body></html>
