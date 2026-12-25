@@ -1313,7 +1313,7 @@ function lesson(n){
 }
 // ---------- lưu ----------
 const KEY='eng12';let S;
-const fresh=()=>({cur:1,done:{},steps:{},srs:{},rate:.9,va:'',vb:'',notes:{},miss:{}});
+const fresh=()=>({cur:1,done:{},steps:{},srs:{},rate:.9,va:'',vb:'',notes:{},miss:{},tests:{}});
 try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=fresh()}
 const LAN=location.protocol==='http:';
 if(LAN)try{const x=new XMLHttpRequest();x.open('GET','/state',false);x.send();if(x.status===200)S=Object.assign(fresh(),JSON.parse(x.responseText))}catch(e){}
@@ -1407,10 +1407,13 @@ function home(){
  $('#im').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('#cv').value.replace(/\s/g,'')))));if(!o||!Number.isInteger(o.cur)||!o.done||!o.srs)throw 0;S=Object.assign(fresh(),o);save();home()}catch(_){$('#cm').textContent='Mã không đúng hoặc bị thiếu. Chép lại toàn bộ mã rồi dán lần nữa.'}};
 }
 if(syn)syn.onvoiceschanged=()=>{if(voices().length&&$('#va')&&$('#nov')&&!$('#cv').value)home()};
+function testReview(log){if(!log||!log.length)return'';return`<div class="card"><b>Xem lại toàn bộ bài kiểm tra</b>${log.map((r,j)=>`<div class="line"><button data-en="${j}" aria-label="Nghe">▶</button><span><span class="mute">Câu ${j+1} · ${esc(r.t)} · </span><b class="${r.p>=70?'good':'bad'}">${r.p>=99?'Đúng':r.p>0?'Được '+r.p+'%':'Sai'}</b><br>${esc(r.q)}<br><span class="mute">Mày trả lời: </span>${esc(r.y||'(bỏ trống)')}<br><span class="mute">Đáp án: </span><b>${esc(r.a)}</b></span></div>`).join('')}</div>`}
+function wireReview(log){on('[data-en]',e=>once(log[e.dataset.en].en,'B'))}
 function day(n){const l=lesson(n),st=S.steps[n]||{};
  view(`<button id="b">← Lộ trình</button><p class="mute">Tuần ${week(n)}, buổi ${(n-1)%6+1}</p><h1>${esc(l.t)}</h1><p>${esc(l.s)}</p>
  ${STEPS.map((s,i)=>`<button class="step ${st[s[0]]?'done':''}" data-s="${i}"><span class="mute">${s[3]}</span><b>${s[1]}</b><span class="mute">${st[s[0]]?'Xong':s[2]+' phút'}</span></button>`).join('')}
- <p class="mute">Giờ ghi sẵn theo lịch 19:00-23:00. Bấm vào bước nào thì đồng hồ bước đó chạy.</p>`);
+ <p class="mute">Giờ ghi sẵn theo lịch 19:00-23:00. Bấm vào bước nào thì đồng hồ bước đó chạy.</p>${(S.tests||{})[n]&&S.tests[n].length?'<button id="tr">Xem lại bài kiểm tra</button>':''}`);
+ const tr=$('#tr');if(tr)tr.onclick=()=>{view(`<button id="b">← Buổi học</button><h1>Bài kiểm tra buổi ${n}</h1>`+testReview(S.tests[n]));$('#b').onclick=()=>day(n);wireReview(S.tests[n])};
  $('#b').onclick=home;on('[data-s]',e=>step(n,+e.dataset.s))}
 function step(n,i){const s=STEPS[i];startTimer(s[1],s[2]);F[s[0]](n,lesson(n),()=>{(S.steps[n]=S.steps[n]||{})[s[0]]=1;save();i<STEPS.length-1?step(n,i+1):day(n)})}
 const head=(n,t,p)=>`<button id="b">← Buổi học</button><h1>${t}</h1><p>${p}</p>`;
@@ -1463,23 +1466,24 @@ real(n,l,done){const q=YT[week(n)-1];view(head(n,'Nghe tiếng Anh thật','Ch�
 test(n,l,done){const pool=l.pool||[l],k=l.ex?[8,8,8,6]:review(n)?[6,6,6,4]:[5,5,5,2];
  const cs=shuf(pool.flatMap(p=>p.c)),ds=shuf(pool.flatMap(p=>p.d)).filter(x=>{const z=x.e.split(' ').length;return z>=3&&z<=11}),xs=shuf(pool.flatMap(p=>p.x.slice(2)));
  const Q=[...cs.slice(0,k[0]).map(c=>({k:'L',c})),...ds.slice(0,k[1]).map(d=>({k:'D',d})),...(cs.length>=k[0]+k[2]?cs.slice(k[0],k[0]+k[2]):shuf(cs).slice(0,k[2])).map(c=>({k:'P',c})),...xs.slice(0,k[3]).map(x=>({k:'T',x}))];
- let i=0,pts=0;const miss=[];
- const next=(p,good,why)=>{pts+=p;if(p<.7&&good)miss.push(good+(why?' ('+why+')':''));i++;show()};
+ let i=0,pts=0,cur=null;const miss=[],log=[];
+ const next=(p,good,why)=>{pts+=p;if(p<.7&&good)miss.push(good+(why?' ('+why+')':''));if(cur)log.push({...cur,p:Math.round(p*100)});cur=null;i++;show()};
  const show=()=>{const q=Q[i];if(!q)return end();const h=head(n,'Kiểm tra',`Câu ${i+1}/${Q.length}. Không tra từ điển, không mở lại bài.`);
   if(q.k==='L'){const op=shuf([q.c,...shuf(cs.filter(c=>c.h!==q.c.h)).slice(0,3)]);view(h+`<div class="card"><p>Nghe và chọn: câu này dùng khi nào?</p><button id="h">▶ Nghe</button>${op.map((o,j)=>`<button class="opt" data-o="${j}">${esc(o.h)}</button>`).join('')}<div id="o"></div></div>`);once(q.c.e,'A');$('#h').onclick=()=>once(q.c.e,'A');
-   on('[data-o]',e=>{const ok=op[e.dataset.o]===q.c;app.querySelectorAll('[data-o]').forEach(b=>b.disabled=true);if(!ok)grade(q.c.id,0);res(ok?1:0,q.c.e,q.c.h)})}
-  else if(q.k==='T'){return ask(n,q.x,`Câu ${i+1}/${Q.length}: tình huống mới`,null,p=>next(p,q.x.a,q.x.h),true)}
+   on('[data-o]',e=>{const ok=op[e.dataset.o]===q.c;cur={t:'Nghe, chọn lúc dùng',q:'Nghe: '+q.c.e,y:op[e.dataset.o].h,a:q.c.h,en:q.c.e};app.querySelectorAll('[data-o]').forEach(b=>b.disabled=true);if(!ok)grade(q.c.id,0);res(ok?1:0,q.c.e,q.c.h)})}
+  else if(q.k==='T'){return ask(n,q.x,`Câu ${i+1}/${Q.length}: tình huống mới`,null,p=>{cur={t:'Tình huống mới',q:q.x.h+'. Alex: '+q.x.q,y:($('#in')||{}).value||'',a:q.x.a,en:q.x.a};next(p,q.x.a,q.x.h)},true)}
   else{const good=q.k==='D'?q.d.e:q.c.e;let left=3;view(h+`<div class="card"><p>${q.k==='D'?'Nghe và gõ lại cả câu. Được nghe 3 lần.':'Nói to câu mày dùng trong tình huống này, rồi gõ lại:'}</p>${q.k==='D'?'<button id="h">▶ Nghe (còn 3)</button>':`<div class="big">${esc(q.c.h)}</div><p class="mute">Bắt đầu bằng: ${esc(good.split(' ')[0])}${good.split(' ').length>1?' ... ('+good.split(' ').length+' từ)':''}</p>`}<form id="f"><input type="text" id="in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Câu trả lời"><button class="p">Chấm</button></form><div id="o"></div></div>`);
    if(q.k==='D')$('#h').onclick=()=>{if(left){left--;once(good,q.d.w);$('#h').textContent=`▶ Nghe (còn ${left})`;$('#h').disabled=!left}};$('#in').focus();
-   $('#f').onsubmit=ev=>{ev.preventDefault();const s=sim($('#in').value,good),p=s>=.85?1:s;$('#f button').remove();$('#in').disabled=true;if(q.k==='P'&&p<.7)grade(q.c.id,0);if(q.k==='P')once(good,'B');res(p,good,q.k==='P'?q.c.h:'')}}
+   $('#f').onsubmit=ev=>{ev.preventDefault();const s=sim($('#in').value,good),p=s>=.85?1:s;cur={t:q.k==='D'?'Nghe, gõ lại':'Nói câu cho tình huống',q:q.k==='D'?'(câu nghe)':q.c.h,y:$('#in').value.trim(),a:good,en:good};$('#f button').remove();$('#in').disabled=true;if(q.k==='P'&&p<.7)grade(q.c.id,0);if(q.k==='P')once(good,'B');res(p,good,q.k==='P'?q.c.h:'')}}
   wire(n,done)};
  const res=(p,good,why)=>{$('#o').innerHTML=`<p class="${p>=.7?'good':'bad'}"><b>${p>=.99?'Đúng':p>0?'Được '+Math.round(p*100)+'%':'Chưa đúng'}</b></p><div class="big">${esc(good)}</div><button class="p" id="k">Câu tiếp</button>`;$('#k').onclick=()=>next(p,good,why);$('#k').focus()};
  const end=()=>{const s=Math.round(pts/Q.length*100),old=S.done[n],pass=s>=50;
   if(pass){S.done[n]=Math.max(s,old||0);if(n===S.cur)S.cur++}
   if(miss.length)S.miss[n]=miss;else delete S.miss[n];
+  (S.tests=S.tests||{})[n]=log;
   S.rate=Math.round(Math.min(1.2,Math.max(.7,S.rate+(s>70?.05:s<50?-.05:0)))*100)/100;save();
-  view(head(n,`${s}%`,s>70?'Qua buổi. Từ giờ chương trình đọc nhanh hơn một chút.':pass?'Qua buổi. Đúng vùng khó vừa sức.':'Chưa qua. Mai học lại buổi này: chương trình đọc chậm hơn, và ở bước nhại theo hãy che chữ từ đầu.')+`<div class="card"><b>Câu cần nói lại 5 lần</b>${miss.length?miss.map(m=>`<div class="line"><span>${esc(m)}</span></div>`).join(''):'<p>Không có câu nào.</p>'}</div><div class="card"><label><b>Lỗi hôm nay của tao</b><textarea id="nt" rows="4" placeholder="Ví dụ: hay quên thì quá khứ, nói There's a... chưa quen">${esc(S.notes[n]||'')}</textarea></label></div><div class="card"><button id="ex">Chép mã tiến độ</button><textarea id="cv" rows="2" readonly aria-label="Mã tiến độ"></textarea><p id="cm" aria-live="polite"></p></div>`+foot.replace('Xong bước này','Kết thúc buổi học'));
-  $('#b').onclick=()=>{keep();day(n)};const keep=()=>{const v=$('#nt').value.trim();if(v)S.notes[n]=v;else delete S.notes[n];save()};$('#nt').oninput=keep;$('#ex').onclick=()=>{keep();copyCode($('#cv'),$('#cm'))};
+  view(head(n,`${s}%`,s>70?'Qua buổi. Từ giờ chương trình đọc nhanh hơn một chút.':pass?'Qua buổi. Đúng vùng khó vừa sức.':'Chưa qua. Mai học lại buổi này: chương trình đọc chậm hơn, và ở bước nhại theo hãy che chữ từ đầu.')+`<div class="card"><b>Câu cần nói lại 5 lần</b>${miss.length?miss.map(m=>`<div class="line"><span>${esc(m)}</span></div>`).join(''):'<p>Không có câu nào.</p>'}</div>${testReview(log)}<div class="card"><label><b>Lỗi hôm nay của tao</b><textarea id="nt" rows="4" placeholder="Ví dụ: hay quên thì quá khứ, nói There's a... chưa quen">${esc(S.notes[n]||'')}</textarea></label></div><div class="card"><button id="ex">Chép mã tiến độ</button><textarea id="cv" rows="2" readonly aria-label="Mã tiến độ"></textarea><p id="cm" aria-live="polite"></p></div>`+foot.replace('Xong bước này','Kết thúc buổi học'));
+  wireReview(log);$('#b').onclick=()=>{keep();day(n)};const keep=()=>{const v=$('#nt').value.trim();if(v)S.notes[n]=v;else delete S.notes[n];save()};$('#nt').oninput=keep;$('#ex').onclick=()=>{keep();copyCode($('#cv'),$('#cm'))};
   $('#nx').onclick=()=>{keep();(S.steps[n]=S.steps[n]||{}).test=1;if(!pass)S.steps[n]={};save();T=null;$('#timer').style.display='none';home()}};
  show()}};
 function grade(id,g){const v=S.srs[id]||{b:0,due:0};v.b=g===2?Math.min(v.b+1,6):g===1?v.b:0;v.due=today()+[1,2,4,8,16,30,45][v.b];S.srs[id]=v;save()}
