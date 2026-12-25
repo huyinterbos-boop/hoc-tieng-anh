@@ -1313,7 +1313,7 @@ function lesson(n){
 }
 // ---------- lưu ----------
 const KEY='eng12';let S;
-const fresh=()=>({cur:1,done:{},steps:{},srs:{},rate:.9,va:'',vb:'',notes:{}});
+const fresh=()=>({cur:1,done:{},steps:{},srs:{},rate:.9,va:'',vb:'',notes:{},miss:{}});
 try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=fresh()}
 const LAN=location.protocol==='http:';
 if(LAN)try{const x=new XMLHttpRequest();x.open('GET','/state',false);x.send();if(x.status===200)S=Object.assign(fresh(),JSON.parse(x.responseText))}catch(e){}
@@ -1421,7 +1421,10 @@ const F={
 srs(n,l,done){
  const due=Object.entries(S.srs).filter(([,v])=>v.due<=today()).sort((a,b)=>a[1].due-b[1].due).slice(0,50).map(([id])=>{const[a,b]=id.split('-');return L[a].c[b]});
  let i=0;const show=()=>{const c=due[i];
-  view(head(n,'Ôn cụm cũ',c?'Thấy tình huống là bật câu ra thành tiếng, đừng dịch từng chữ.':'')+(c?`<div class="card"><p class="mute">${i+1}/${due.length}</p><div class="big">${esc(c.h)}</div><div class="bar"><i id="cd"></i></div><button class="p" id="r">Xem câu</button><div id="o"></div></div>`:`<div class="card"><p>${due.length?'Hết cụm cần ôn hôm nay.':'Hôm nay chưa có cụm nào cần ôn.'} Còn giờ thì mở ghi chú lỗi bên dưới, nói to lại từng câu đúng, rồi qua bước sau.</p><div style="white-space:pre-wrap">${esc(Object.entries(S.notes).slice(-6).map(([k,v])=>'Buổi '+k+': '+v).join('\n')||'Chưa có ghi chú.')}</div></div>`)+foot);wire(n,done);if(!c)return;count(3);
+  view(head(n,'Ôn cụm cũ',c?'Thấy tình huống là bật câu ra thành tiếng, đừng dịch từng chữ.':'')+(c?`<div class="card"><p class="mute">${i+1}/${due.length}</p><div class="big">${esc(c.h)}</div><div class="bar"><i id="cd"></i></div><button class="p" id="r">Xem câu</button><div id="o"></div></div>`:(()=>{const ks=[...new Set([...Object.keys(S.miss||{}),...Object.keys(S.notes)])].map(Number).sort((a,b)=>a-b).slice(-6);
+  const top=due.length?'Hết cụm cần ôn hôm nay.':'Hôm nay chưa có cụm nào cần ôn.';
+  return ks.length?`<div class="card"><p>${top} Còn giờ thì ôn lỗi cũ bên dưới: nói to từng câu đúng 5 lần, rồi qua bước sau.</p>${ks.map(k=>`<p><b>Buổi ${k}</b></p>${((S.miss||{})[k]||[]).map(m=>`<div class="line"><span>${esc(m)}</span></div>`).join('')}${S.notes[k]?`<p class="mute">Mày ghi: ${esc(S.notes[k])}</p>`:''}`).join('')}</div>`
+  :`<div class="card"><p>${top}</p><p>Chưa có lỗi cũ nào để ôn: bài kiểm tra các buổi trước mày không sai câu nào, và chưa ghi gì vào ô "Lỗi hôm nay của tao" ở cuối bước Kiểm tra. Bấm "Xong bước này" để qua bước sau.</p></div>`})())+foot);wire(n,done);if(!c)return;count(3);
   $('#r').onclick=()=>{once(c.e,'B');$('#r').remove();$('#o').innerHTML=`<div class="big good">${esc(c.e)}</div><button data-g="2">Bật ra ngay</button><button data-g="1">Chậm hoặc sai chút</button><button data-g="0">Quên</button>`;
    on('[data-g]',e=>{grade(c.id,+e.dataset.g);i++;show()})}};show()},
 play(n,l,done){let i=0;const ok={},turns=[];l.d.forEach((x,j)=>{if(x.w==='B')turns.push(j)});
@@ -1470,6 +1473,7 @@ test(n,l,done){const pool=l.pool||[l],k=l.ex?[8,8,8,6]:review(n)?[6,6,6,4]:[5,5,
  const res=(p,good,why)=>{$('#o').innerHTML=`<p class="${p>=.7?'good':'bad'}"><b>${p>=.99?'Đúng':p>0?'Được '+Math.round(p*100)+'%':'Chưa đúng'}</b></p><div class="big">${esc(good)}</div><button class="p" id="k">Câu tiếp</button>`;$('#k').onclick=()=>next(p,good,why);$('#k').focus()};
  const end=()=>{const s=Math.round(pts/Q.length*100),old=S.done[n],pass=s>=50;
   if(pass){S.done[n]=Math.max(s,old||0);if(n===S.cur)S.cur++}
+  if(miss.length)S.miss[n]=miss;else delete S.miss[n];
   S.rate=Math.round(Math.min(1.2,Math.max(.7,S.rate+(s>70?.05:s<50?-.05:0)))*100)/100;save();
   view(head(n,`${s}%`,s>70?'Qua buổi. Từ giờ chương trình đọc nhanh hơn một chút.':pass?'Qua buổi. Đúng vùng khó vừa sức.':'Chưa qua. Mai học lại buổi này: chương trình đọc chậm hơn, và ở bước nhại theo hãy che chữ từ đầu.')+`<div class="card"><b>Câu cần nói lại 5 lần</b>${miss.length?miss.map(m=>`<div class="line"><span>${esc(m)}</span></div>`).join(''):'<p>Không có câu nào.</p>'}</div><div class="card"><label><b>Lỗi hôm nay của tao</b><textarea id="nt" rows="4" placeholder="Ví dụ: hay quên thì quá khứ, nói There's a... chưa quen">${esc(S.notes[n]||'')}</textarea></label></div><div class="card"><button id="ex">Chép mã tiến độ</button><textarea id="cv" rows="2" readonly aria-label="Mã tiến độ"></textarea><p id="cm" aria-live="polite"></p></div>`+foot.replace('Xong bước này','Kết thúc buổi học'));
   $('#b').onclick=()=>{keep();day(n)};const keep=()=>{const v=$('#nt').value.trim();if(v)S.notes[n]=v;else delete S.notes[n];save()};$('#nt').oninput=keep;$('#ex').onclick=()=>{keep();copyCode($('#cv'),$('#cm'))};
